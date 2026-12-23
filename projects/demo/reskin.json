@@ -1,0 +1,59 @@
+{
+  "style": "Photorealistic, cinematic historical fantasy, natural film colour, fine grain.",
+  "motion": "Cape and robe move in a steady wind.",
+  "characters": {
+    "swordsman": {
+      "name": "The swordsman",
+      "blockout": "the figure with the crested helmet and the sword",
+      "description": "a weathered man in blackened steel plate with a tall crested helmet, a torn rust-red cape split in two tails, and a longsword whose edge glows like hot iron",
+      "images": []
+    },
+    "caster": {
+      "name": "The caster",
+      "blockout": "the figure in the pointed hat and long robe",
+      "description": "a calm woman in a wide-brimmed pointed hat and a heavy layered robe of undyed wool, carrying a dark wooden staff tipped with a glowing teal crystal",
+      "images": []
+    }
+  },
+  "environments": {
+    "court": {
+      "name": "Ruined court",
+      "description": "a round stone court ringed by broken columns on a high plateau, open to a pale morning sky, low sun from the side, dust on the flagstones",
+      "images": []
+    }
+  },
+  "shots": {
+    "d1": {
+      "cast": {
+        "swordsman": null,
+        "caster": null
+      },
+      "camera": "low behind his shoulder, rising as he walks",
+      "action": "The swordsman walks slowly into the court with his blade low; the caster waits across the floor."
+    },
+    "d2": {
+      "cast": {
+        "swordsman": null,
+        "caster": null
+      },
+      "camera": "side on and low, travelling with him and closing in",
+      "action": "The swordsman raises his blade into guard, coils and drives a long, low lunge at the caster, and she sweeps her staff across to meet the blade."
+    },
+    "d3": {
+      "cast": {
+        "caster": null,
+        "swordsman": null
+      },
+      "camera": "over her shoulder, drifting back and round",
+      "action": "The parry throws the swordsman's arm wide in a burst of golden sparks; he staggers back into guard while she steps away and lifts her staff."
+    },
+    "d4": {
+      "cast": {
+        "caster": null,
+        "swordsman": null
+      },
+      "camera": "low and wide, sliding along the court to follow the blast",
+      "action": "An orb of teal light grows above the caster's staff, she casts it down at the swordsman, and the blast throws him back onto one knee."
+    }
+  }
+}

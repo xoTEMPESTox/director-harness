@@ -1,0 +1,13 @@
+.git
+.env
+.studio
+.claude/*.lock
+.claude/settings.local.json
+TRANSFER_PROMPT.md
+assets
+out
+docs
+**/__pycache__
+**/.pytest_cache
+studio/node_modules
+studio/dist

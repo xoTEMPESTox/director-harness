@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "tw-shimmer";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+  }
+  @keyframes collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* The palette is the blockout's own, shared with the docs site: grey clay, blue for work done in code
+   (the blockout, free to redo), pink for work done by a video model (generated clips). */
+:root {
+  color-scheme: light;
+  --background: #f1f1f3;
+  --foreground: #1c1d21;
+  --card: #ffffff;
+  --card-foreground: #1c1d21;
+  --popover: #ffffff;
+  --popover-foreground: #1c1d21;
+  --primary: #1c1d21;
+  --primary-foreground: #f7f7f8;
+  --secondary: #e6e6e9;
+  --secondary-foreground: #1c1d21;
+  --muted: #e6e6e9;
+  --muted-foreground: #5b5d66;
+  --accent: #e3e4e8;
+  --accent-foreground: #1c1d21;
+  --destructive: #b3261e;
+  --border: #d8d9de;
+  --input: #cdced4;
+  --ring: #0b62bd;
+  --radius: 0.625rem;
+  --blockout: #0b62bd;
+  --blockout-soft: #e0edfb;
+  --generated: #b3126f;
+  --generated-soft: #fbe3f1;
+  --good: #1b7340;
+  --good-soft: #dff2e6;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #1a1b1d;
+  --foreground: #eeeef0;
+  --card: #232427;
+  --card-foreground: #eeeef0;
+  --popover: #2a2b2f;
+  --popover-foreground: #eeeef0;
+  --primary: #eeeef0;
+  --primary-foreground: #1a1b1d;
+  --secondary: #303236;
+  --secondary-foreground: #eeeef0;
+  --muted: #2e2f34;
+  --muted-foreground: #a3a5ae;
+  --accent: #34363b;
+  --accent-foreground: #eeeef0;
+  --destructive: #ff8a80;
+  --border: #37393e;
+  --input: #45474e;
+  --ring: #6dbdff;
+  --blockout: #6dbdff;
+  --blockout-soft: #1b3046;
+  --generated: #ff85d1;
+  --generated-soft: #43203a;
+  --good: #6fd39a;
+  --good-soft: #1d3a2a;
+}
+
+@theme inline {
+  --color-blockout: var(--blockout);
+  --color-blockout-soft: var(--blockout-soft);
+  --color-generated: var(--generated);
+  --color-generated-soft: var(--generated-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@custom-variant data-open (&:where([data-state="open"], [data-open]:not([data-open="false"])));
+
+@custom-variant data-closed (&:where([data-state="closed"], [data-closed]:not([data-closed="false"])));
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility prose-brief {
+  @apply leading-relaxed wrap-anywhere;
+  & > * + * {
+    @apply mt-2.5;
+  }
+  & :is(h1, h2, h3) {
+    @apply mt-4 text-sm font-semibold first:mt-0;
+  }
+  & ul {
+    @apply list-disc space-y-1 ps-4;
+  }
+  & ol {
+    @apply list-decimal space-y-1 ps-5;
+  }
+  & a {
+    @apply underline underline-offset-2;
+  }
+  & code {
+    @apply rounded bg-muted px-1 font-mono text-[0.9em];
+  }
+}

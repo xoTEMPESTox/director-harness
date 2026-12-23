@@ -1,0 +1,18 @@
+# Mixamo character and clips (mixamo.com, FBX Binary, with skin for X Bot). They may not be redistributed,
+# so download them yourself.
+assets/mixamo/Backflip.fbx
+assets/mixamo/Catwalk Walk Forward.fbx
+assets/mixamo/Female Sitting Pose.fbx
+assets/mixamo/Great Sword Idle.fbx
+assets/mixamo/Great Sword Jump Attack.fbx
+assets/mixamo/Great Sword Slash.fbx
+assets/mixamo/Knocked Out.fbx
+assets/mixamo/Sheath A Great Sword 1.fbx
+assets/mixamo/Sprinting Forward Roll.fbx
+assets/mixamo/Stable Sword Inward Slash.fbx
+assets/mixamo/Stand To Sit.fbx
+assets/mixamo/Standing 2H Cast Spell 01.fbx
+assets/mixamo/Standing Death Forward 01.fbx
+assets/mixamo/Standing Dodge Right.fbx
+assets/mixamo/Sword And Shield Block.fbx
+assets/mixamo/X Bot.fbx

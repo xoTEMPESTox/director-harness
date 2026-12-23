@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- TODO: the project name (blockout-harness) and the GitHub address (xoTEMPESTox/REPO_NAME) are placeholders.
+     Find and replace both across docs/*.html once they are decided. og:image also needs the full site address then. -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The harness | blockout-harness</title>
+  <meta name="description" content="Agent roles, skills, the Blender DSL, the review loop and the cost rules behind blockout-harness.">
+  <meta property="og:title" content="The harness | blockout-harness">
+  <meta property="og:description" content="Agent roles, skills, the Blender DSL, the review loop and the cost rules behind blockout-harness.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Main">
+      <a href="index.html" class="nav-brand"><img src="assets/favicon.svg" alt="" width="24" height="24">blockout-harness</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="harness.html" class="nav-link" aria-current="page">Harness</a></li>
+        <li><a href="trials.html" class="nav-link">Trials</a></li>
+        <li><a href="studio.html" class="nav-link">Studio</a></li>
+        <li><a href="https://github.com/xoTEMPESTox/REPO_NAME" class="nav-link">GitHub</a></li>
+      </ul>
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch between light and dark theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" id="navToggle" class="icon-btn nav-toggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+<header class="page-hero">
+      <div class="container">
+        <h1>The harness</h1>
+        <p>A video model will happily invent a camera move. An agent will happily say a shot is done without looking at it. Most of this harness exists to stop those two things.</p>
+      </div>
+    </header>
+    <div class="container docs-layout">
+      <aside class="docs-sidebar">
+        <nav aria-label="On this page"><ul>
+          <li><a class="sidebar-link" href="#roles">Roles and hand-offs</a></li>
+          <li><a class="sidebar-link" href="#skills">Skills</a></li>
+          <li><a class="sidebar-link" href="#dsl">The Blender DSL</a></li>
+          <li><a class="sidebar-link" href="#review">The review loop</a></li>
+          <li><a class="sidebar-link" href="#cost">Cost discipline</a></li>
+        </ul></nav>
+      </aside>
+      <article class="prose">
+<h2 id="roles">Roles and hand-offs</h2>
+<p>Each role has one job and hands over something the next one can check. Context is kept apart on purpose: a coder sees its brief and the code, and the reviewer sees the package and the provider’s documentation, not the lead’s reasoning. Three of the roles are subagent files in <code>.claude/agents</code>. I worked this way first and wrote the files down afterwards.</p>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Roles and hand-offs">
+<table>
+  <thead><tr><th scope="col">Role</th><th scope="col">Gets</th><th scope="col">Hands over</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Lead agent</th><td>Reference video, my notes, the trial log</td><td>Shot plan, one brief per subagent, review notes</td></tr>
+    <tr><th scope="row">Coding subagents (Claude Opus)<br><code>blockout-coder</code></th><td>A brief, the DSL, the current <code>shots.py</code></td><td>Python, rendered shots, and what they saw in the frames</td></tr>
+    <tr><th scope="row">Model operator<br><code>model-operator</code></th><td>A handoff package: depth clip, reference crop, prompt</td><td>Takes, side-by-sides, exact settings and seeds</td></tr>
+    <tr><th scope="row">Independent reviewer<br><code>prompt-reviewer</code></th><td>The package and the provider’s current docs. It has no tools to edit files or run commands</td><td>Contradictions, gaps, anything the model could misread</td></tr>
+    <tr><th scope="row">Me</th><td>Animatic, contact sheet, finished takes</td><td>Notes, approval, verdicts</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="skills">Skills</h2>
+<p>A skill is a written procedure in <code>.claude/skills</code> that the agent loads when the job comes up. Each one has a check, so “done” means something was looked at.</p>
+<div class="rows">
+  <div class="row"><h3><code>reference-breakdown</code></h3><div><p>Turns a reference video into a shot list: what happens, where the camera is, how it moves, how long it lasts. The agent works from extracted frames, not from a guess at what the clip probably contains.</p><p><strong>Check:</strong> every shot names a time range in the reference, and the lengths add up.</p></div></div>
+  <div class="row"><h3><code>blockout</code></h3><div><p>Writes or edits shots in <code>shots.py</code> against the DSL, then renders only the shots that changed.</p><p><strong>Check:</strong> the agent opens the contact sheet and the key frames, compares them with the brief, and reports what still looks wrong.</p></div></div>
+  <div class="row"><h3><code>look-sheets</code></h3><div><p>Writes the image prompts for character and arena sheets, which I run in an image model, then registers a single-view crop for each angle a shot needs.</p><p><strong>Check:</strong> the design still reads as the same character next to its source, each crop shows one whole figure, and I accept the sheet before any video uses it.</p></div></div>
+  <div class="row"><h3><code>reskin-handoff</code></h3><div><p>Packs what a video model needs: the blockout clip or a depth pass, the right crops, and a prompt that gives each file a job.</p><p><strong>Check:</strong> the agent opens every attachment, an independent reviewer reads the package, and nothing paid starts until I say yes.</p></div></div>
+  <div class="row"><h3><code>trial-log</code></h3><div><p>Records each run: model, inputs, settings, output path, my verdict in my words, and one takeaway.</p><p><strong>Check:</strong> an entry without inputs is not finished, and a missing verdict is marked pending, never made up.</p></div></div>
+  <div class="row"><h3><code>compare</code></h3><div><p>Builds labelled side-by-side videos from the blockout and the model outputs. All panels start together and stop with the shortest one.</p><p><strong>Check:</strong> the first frames show the same moment, any difference in length is reported, and the panels are compared row by row on a sheet of stills.</p></div></div>
+</div>
+
+<h2 id="dsl">The Blender DSL</h2>
+<p>Raw Blender Python is too low-level for an agent to direct with. It spends its attention on keyframe plumbing and the staging suffers. So the agent writes against <code>kit.py</code>, under 800 lines, with the verbs a director would use: <code>place</code>, <code>walk</code>, <code>leap</code>, <code>clip</code>, <code>pose</code>, <code>shoot</code>.</p>
+<p>A whole shot fits on a screen. In this one the boss lifts her head for her line while the camera pushes in on an arc. Each waypoint is a time, an eye position, a target and a lens:</p>
+<div class="code-block">
+  <div class="code-header"><span>projects/malenia/shots.py</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre tabindex="0"><code><span class="tok-k">def</span> <span class="tok-f">s03</span>(c):
+    <span class="tok-d">"""Her line. Low, arcing ~35 degrees round her while pushing in, as she lifts her head. Her blade stays low."""</span>
+    M = c.M
+    k.place(c.H, <span class="tok-m">0</span>, (<span class="tok-m">0</span>, -<span class="tok-m">21.3</span>), yaw=<span class="tok-m">0</span>)              <span class="tok-c"># where s02 left the hero, behind the camera</span>
+    k.clip(c.H, <span class="tok-s">'</span><span class="tok-s">Great Sword Idle</span><span class="tok-s">'</span>, (<span class="tok-m">0</span>, <span class="tok-m">1</span>))
+    k.place(M, <span class="tok-m">0</span>, (<span class="tok-m">0</span>, <span class="tok-m">0</span>), yaw=<span class="tok-m">180</span>)
+    wait(M, <span class="tok-m">0</span>)
+    k.pose(M, <span class="tok-m">0.8</span>, Neck=-<span class="tok-m">15</span>, Head=-<span class="tok-m">25</span>)
+    k.pose(M, <span class="tok-m">2.6</span>, Neck=<span class="tok-m">0</span>, Head=<span class="tok-m">0</span>)
+    k.shoot(c, k.path([
+        (-<span class="tok-m">0.3</span>, (<span class="tok-m">3.45</span>, -<span class="tok-m">5.74</span>, <span class="tok-m">0.48</span>), (<span class="tok-m">0</span>, <span class="tok-m">0</span>, <span class="tok-m">1.45</span>), <span class="tok-m">44</span>),
+        (<span class="tok-m">0.0</span>, (<span class="tok-m">3.3</span>, -<span class="tok-m">5.72</span>, <span class="tok-m">0.5</span>), (<span class="tok-m">0</span>, <span class="tok-m">0</span>, <span class="tok-m">1.5</span>), <span class="tok-m">45</span>),
+        (<span class="tok-m">2.5</span>, (<span class="tok-m">1.21</span>, -<span class="tok-m">5.47</span>, <span class="tok-m">0.75</span>), (<span class="tok-m">0</span>, <span class="tok-m">0</span>, <span class="tok-m">1.75</span>), <span class="tok-m">55</span>),
+        (<span class="tok-m">5.0</span>, (-<span class="tok-m">0.4</span>, -<span class="tok-m">4.58</span>, <span class="tok-m">1.0</span>), (<span class="tok-m">0</span>, <span class="tok-m">0</span>, <span class="tok-m">1.95</span>), <span class="tok-m">65</span>),
+        (<span class="tok-m">5.3</span>, (-<span class="tok-m">0.55</span>, -<span class="tok-m">4.47</span>, <span class="tok-m">1.03</span>), (<span class="tok-m">0</span>, <span class="tok-m">0</span>, <span class="tok-m">1.97</span>), <span class="tok-m">66</span>),
+    ]))</code></pre>
+</div>
+<p>The docstrings are part of the interface. This is what the agent reads before it animates anything:</p>
+<div class="code-block">
+  <div class="code-header"><span>harness/kit.py</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre tabindex="0"><code><span class="tok-k">def</span> <span class="tok-f">clip</span>(fig, name, *keys, blend=<span class="tok-m">0.25</span>, bones=<span class="tok-k">None</span>, turn=<span class="tok-m">0</span>):
+    <span class="tok-d">"""Play Mixamo clip `name` on a figure. keys are (sec, clip frame) pairs: (1.0, 10), (1.5, 30) plays frames
+    10-30 over half a second; frames may run backward, stand still, or run past the end to loop. A clip cross-fades
+    in over `blend` seconds from what played before and holds its last frame until a later clip starts.
+    bones limits it to bones whose names start with one of these (ARM_L, UPPER); turn yaws the clip, degrees left."""</span></code></pre>
+</div>
+<p>A camera waypoint can also ride a moving figure. Here the camera starts at ground level beside her foot, then travels with the lunge at hip height. The first and last waypoints sit just outside the shot, so the camera is already moving at each cut:</p>
+<div class="code-block">
+  <div class="code-header"><span>projects/malenia/shots.py</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre tabindex="0"><code><span class="tok-k">def</span> <span class="tok-f">f1</span>(c):
+    <span class="tok-d">"""Ground level beside her rear foot; lifts and travels with the lunge, swinging out to profile for the slash."""</span>
+    k.START = <span class="tok-m">0.0</span>
+    fight1(c)
+    H = c.H
+    k.shoot(c, k.path([
+        (-<span class="tok-m">0.3</span>, (<span class="tok-m">0.86</span>, -<span class="tok-m">15.6</span>, <span class="tok-m">0.12</span>), (<span class="tok-m">0</span>, -<span class="tok-m">6</span>, <span class="tok-m">0.9</span>), <span class="tok-m">26</span>),
+        (<span class="tok-m">0.0</span>, (<span class="tok-m">0.8</span>, -<span class="tok-m">15.5</span>, <span class="tok-m">0.12</span>), (<span class="tok-m">0</span>, -<span class="tok-m">6</span>, <span class="tok-m">0.9</span>), <span class="tok-m">26</span>),
+        (<span class="tok-m">1.2</span>, (<span class="tok-m">0.7</span>, -<span class="tok-m">15.3</span>, <span class="tok-m">0.13</span>), (<span class="tok-m">0</span>, -<span class="tok-m">6</span>, <span class="tok-m">1.0</span>), <span class="tok-m">26</span>),
+        (<span class="tok-m">1.75</span>, ride(H[<span class="tok-s">'</span><span class="tok-s">hips</span><span class="tok-s">'</span>], <span class="tok-m">1.3</span>, -<span class="tok-m">2.2</span>, -<span class="tok-m">0.6</span>), ride(H[<span class="tok-s">'</span><span class="tok-s">hips</span><span class="tok-s">'</span>], <span class="tok-m">0</span>, <span class="tok-m">2.5</span>, <span class="tok-m">0.2</span>), <span class="tok-m">26</span>),
+        (<span class="tok-m">2.15</span>, ride(H[<span class="tok-s">'</span><span class="tok-s">hips</span><span class="tok-s">'</span>], <span class="tok-m">2.6</span>, -<span class="tok-m">1.6</span>, -<span class="tok-m">0.5</span>), ride(H[<span class="tok-s">'</span><span class="tok-s">hips</span><span class="tok-s">'</span>], <span class="tok-m">0</span>, <span class="tok-m">2</span>, <span class="tok-m">0</span>), <span class="tok-m">26</span>),
+        (<span class="tok-m">2.55</span>, (<span class="tok-m">5.2</span>, -<span class="tok-m">2.4</span>, <span class="tok-m">1.0</span>), (<span class="tok-m">0.8</span>, -<span class="tok-m">0.9</span>, <span class="tok-m">1.2</span>), <span class="tok-m">28</span>),
+        (<span class="tok-m">3.0</span>, (<span class="tok-m">5.6</span>, -<span class="tok-m">1.5</span>, <span class="tok-m">1.15</span>), (<span class="tok-m">1.4</span>, -<span class="tok-m">0.4</span>, <span class="tok-m">1.3</span>), <span class="tok-m">30</span>),
+        (<span class="tok-m">3.3</span>, (<span class="tok-m">5.75</span>, -<span class="tok-m">1.1</span>, <span class="tok-m">1.2</span>), (<span class="tok-m">1.7</span>, -<span class="tok-m">0.1</span>, <span class="tok-m">1.35</span>), <span class="tok-m">30</span>),
+    ]), shakes=[(<span class="tok-m">2.5</span>, <span class="tok-m">0.12</span>)])</code></pre>
+</div>
+<p>A fight is keyed once as a single piece of action, and each shot films a slice of it. <code>k.START</code> says which slice. A cut then cannot break continuity, because both sides of it are the same performance.</p>
+
+<h2 id="review">The review loop</h2>
+<p>Render, contact sheet, notes, next pass. The contact sheet matters most. An agent cannot watch a video, but it can look at a grid of stills, and so can I in five seconds.</p>
+<figure class="media">
+  <img src="assets/img/contact_sheet.webp" alt="Contact sheet of nine blockout frames, each labelled with its shot id, title and length" width="1400" height="788" loading="lazy">
+  <figcaption>A contact sheet from a recent pass. The shot id, title and length are burned into every frame, so a note can say “F3” and nobody has to guess.</figcaption>
+</figure>
+<p>My notes are plain sentences. The agent’s job is to find the line of code each one lands on:</p>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Notes and the code they changed">
+<table>
+  <thead><tr><th scope="col">My note</th><th scope="col">Where it landed</th></tr></thead>
+  <tbody>
+    <tr><td>“The boss keeps her sword lowered until she is attacked. She only lifts her head for the line.”</td><td><code>wait()</code> poses her with the blade hanging and the head bowed. Shot s03 keys only the neck and head.</td></tr>
+    <tr><td>“The opening leap is a low, fast lunge: heavy forward lean, almost no height.”</td><td><code>k.leap(H, 1.4, 2.5, (0, -14), (0, -1.6), 0.45)</code>: over 12 metres in 1.1 seconds, peaking at 45 cm.</td></tr>
+    <tr><td>“Three moons, not two. The third breaks it.”</td><td><code>MOONS = [12.7, 13.8, 14.9]</code>: one evenly spaced list drives the cast, the throw and the hit.</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>What the passes changed</h3>
+<div class="media-grid">
+<figure class="media">
+  <video controls muted loop playsinline preload="none" width="960" height="540"
+         poster="assets/video/blockout_first.jpg" src="assets/video/blockout_first.mp4" aria-label="First blockout pass with box figures"></video>
+  <figcaption><strong>First pass.</strong> Box figures on an open plane. The first three shots are missing because later versions replaced them.</figcaption>
+</figure>
+<figure class="media">
+  <video controls muted loop playsinline preload="none" width="960" height="540"
+         poster="assets/video/blockout_current.jpg" src="assets/video/blockout_current.mp4" aria-label="Current blockout pass with mannequins"></video>
+  <figcaption><strong>Current pass.</strong> Mannequins with real motion clips, a cavern set, 13 shots, 57.5 seconds.</figcaption>
+</figure>
+</div>
+
+<h2 id="cost">Cost discipline</h2>
+<ul>
+  <li><strong>Settle everything free first.</strong> Staging, timing and camera get decided in the blockout. A video model is a bad place to find out that a shot is framed wrong.</li>
+  <li><strong>Re-render only what changed.</strong> <code>python run.py animatic --project malenia --shots f1,f3</code> renders two shots and recuts the whole film.</li>
+  <li><strong>Test on a slice.</strong> Model trials use the first 8 to 10 seconds, not the full minute.</li>
+  <li><strong>Go cheap, then slow.</strong> Local Wan takes start with a 4-step distilled LoRA. I ran the same shot at 20 steps to compare, and it was only slightly better, so the steps were not the problem.</li>
+  <li><strong>Review before paying.</strong> A second reader checks the prompt before hosted credits go out.</li>
+  <li><strong>Write down the failure.</strong> A failed run with its settings and a takeaway only has to be paid for once.</li>
+</ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h2>About this project</h2>
+          <p>Fan-made and non-commercial. Not affiliated with or endorsed by the game’s publisher or developer. The character designs are stylised fan reinterpretations.</p>
+          <p>Mannequin motion uses Adobe Mixamo animations, which are not redistributed in the repo. Some clips and images were generated with Google Gemini and carry its watermark.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="harness.html">Harness</a></li>
+            <li><a href="trials.html">Trials</a></li>
+            <li><a href="studio.html">Studio</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/xoTEMPESTox/REPO_NAME">Source on GitHub</a></li>
+            <li><a href="https://pokedreamer.priyanshusah.com/">PokéDreamer</a></li>
+            <li><a href="https://production-ai.priyanshusah.com/">Production AI Engineering</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">By <a href="https://github.com/xoTEMPESTox">@xoTEMPESTox</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

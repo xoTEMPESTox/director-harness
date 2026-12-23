@@ -1,0 +1,19 @@
+# docker compose up, then open http://localhost:8000. Every setting is optional and explained in .env.example.
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"            # this machine only: the API can run an agent and spend API credit
+    volumes:
+      - ./projects:/app/projects         # what you and the agent write
+      - ./out:/app/out                   # renders, uploads, clips, handoff packages
+      - ./assets:/app/assets:ro          # Mixamo files and reference sheets, if you have them
+      - ./.studio:/app/.studio           # settings saved from the web page, API keys included
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      FAL_KEY: ${FAL_KEY:-}
+      COMFY_URL: ${COMFY_URL:-http://host.docker.internal:8188}
+      STUDIO_ORIGINS: ${STUDIO_ORIGINS:-}
+      RENDER_ENGINE: ${RENDER_ENGINE:-CYCLES}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

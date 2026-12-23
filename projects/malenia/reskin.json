@@ -1,0 +1,167 @@
+{
+  "style": "Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+  "motion": "Cape, hair and fur move in a light draught.",
+  "depth_hide": [
+    "FogGate"
+  ],
+  "characters": {
+    "hero": {
+      "name": "The hero",
+      "blockout": "the figure in the large pointed hat",
+      "description": "a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand",
+      "images": [
+        {
+          "path": "assets/sheets/gemini/hero_sheet.png",
+          "view": "seen from behind",
+          "crop": [739, 0, 235, 680]
+        },
+        {
+          "path": "assets/sheets/gemini/hero_sheet.png",
+          "view": "seen from the front",
+          "crop": [60, 0, 370, 740]
+        }
+      ]
+    },
+    "boss": {
+      "name": "The boss",
+      "blockout": "the figure in the winged helm",
+      "description": "a tall knight in dark metal sci-fi armour with thin purple light seams, a winged helmet with a closed visor, long pink hair, a purple cape, a mechanical right arm, and a long katana with a glowing purple edge",
+      "images": [
+        {
+          "path": "assets/sheets/gemini/boss_phase1_sheet.png",
+          "view": "seen from the front",
+          "crop": [0, 0, 363, 756]
+        },
+        {
+          "path": "assets/sheets/gemini/boss_phase1_sheet.png",
+          "view": "seen from behind",
+          "crop": [590, 0, 325, 756]
+        }
+      ]
+    },
+    "boss_winged": {
+      "name": "The winged boss",
+      "blockout": "the figure with the butterfly wings",
+      "description": "a tall woman with long red hair in pale and dark metal sci-fi armour, a mechanical right arm, a long katana with a glowing purple edge, and huge butterfly wings of black metal and glowing purple petals",
+      "images": [
+        {
+          "path": "assets/sheets/gemini/boss_phase2_scene.png",
+          "view": "seen from the front",
+          "crop": [0, 0, 1200, 756]
+        }
+      ]
+    }
+  },
+  "environments": {
+    "arena": {
+      "name": "Hollow tree cavern",
+      "description": "a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze",
+      "images": [
+        {
+          "path": "assets/sheets/gemini/arena.png",
+          "crop": [0, 0, 1232, 736]
+        }
+      ]
+    }
+  },
+  "shots": {
+    "s01": {
+      "cast": {
+        "hero": "seen from behind"
+      },
+      "camera": "starts at heel height behind her and rises past her shoulder into the fog",
+      "action": "The hero walks slowly down a stone tunnel into a doorway of glowing golden fog."
+    },
+    "s02": {
+      "cast": {
+        "hero": "seen from behind",
+        "boss": "seen from the front"
+      },
+      "camera": "cranes up and round her left shoulder, then pushes in toward the far figure",
+      "action": "The hero walks out of the fog and finds the boss waiting far across the cavern, standing still in the shaft of sunlight."
+    },
+    "s03": {
+      "cast": {
+        "boss": "seen from the front"
+      },
+      "camera": "low, arcing round her while pushing in",
+      "action": "The boss stands still with her blade held low, then slowly lifts her head to look at the camera."
+    },
+    "f1": {
+      "cast": {
+        "hero": "seen from behind",
+        "boss": "seen from the front"
+      },
+      "camera": "starts at ground level beside the hero's rear foot, then lifts and travels with her, swinging out to profile",
+      "action": "The hero digs her foot in and drives a low, fast lunge into an overhead slash, and the boss spins aside."
+    },
+    "f2": {
+      "cast": {
+        "boss": "seen from the front",
+        "hero": "seen from the front"
+      },
+      "camera": "low, leading the boss backward, then arcing round and tightening as she lands",
+      "action": "The boss backflips away, lands, and draws her blade over her shoulder into line."
+    },
+    "f3": {
+      "cast": {
+        "boss": "seen from behind",
+        "hero": "seen from the front"
+      },
+      "camera": "rushes in behind the boss, swings wide of the hero's shoulder, then orbits up to look down",
+      "action": "The boss dashes in with a cut, the hero parries in a burst of golden sparks and answers with a stab, and the boss sinks to her knees."
+    },
+    "p1": {
+      "cast": {
+        "boss_winged": "seen from the front",
+        "hero": "seen from behind"
+      },
+      "camera": "drops and pulls back in an arc, tilting up",
+      "action": "The boss rises off her knees into the air as great wings unfold from her back, and the burst of light pushes the hero back."
+    },
+    "p2": {
+      "cast": {
+        "boss_winged": "seen from the front",
+        "hero": "seen from the front"
+      },
+      "camera": "wide handheld orbit, then a whip-pan to the hero",
+      "action": "The boss tears through the air in spinning slashes, the hero vanishes in a blue flash, reappears further off and rolls under the last dash."
+    },
+    "p3": {
+      "cast": {
+        "hero": "seen from behind",
+        "boss_winged": "seen from the front"
+      },
+      "camera": "low behind the hero, tilting up after the boss, then driven back by the blast",
+      "action": "The boss climbs high, dives head first into the ground, and a vast pink bloom of light erupts."
+    },
+    "p4": {
+      "cast": {
+        "hero": "seen from the front"
+      },
+      "camera": "rises with her, orbiting from low in front to high behind",
+      "action": "The hero hovers with her staff raised and throws three glowing moons down into the pink bloom, and the third one breaks it."
+    },
+    "e1": {
+      "cast": {
+        "boss_winged": "seen from the front"
+      },
+      "camera": "drifts across and lifts with the rising light",
+      "action": "The boss topples forward from her knees and comes apart into drifting pink motes of light."
+    },
+    "e2": {
+      "cast": {
+        "hero": "seen from the front"
+      },
+      "camera": "tracks beside the hero and settles as she sits",
+      "action": "A small golden flame kindles on the ground, and the hero walks to it and sits down on a stone beside it."
+    },
+    "e3": {
+      "cast": {
+        "hero": "seen from the front"
+      },
+      "camera": "a slow pull back and up from her, the aim rising through the broken roof",
+      "action": "The hero rests by the golden flame, and far beyond the broken roof a colossal glowing golden tree comes into view."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Only for `python run.py serve`; rendering, sheets and handoffs need nothing beyond Python, Blender and ffmpeg.
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.37    # FastAPI's file uploads
+claude-agent-sdk==0.2.204   # the studio's chat agent
