@@ -26,6 +26,7 @@ python run.py sheet    --project demo [--shots d1,d2]     # contact sheet, one f
 python run.py depth    --project demo --shots d2          # depth control clip
 python run.py handoff  --project demo --shots d2 --model seedance|gemini|wan
 python run.py compare  --inputs a.mp4 b.mp4 --labels A "Model B" --out out/demo/trials/compare/x.mp4
+python run.py enhance  clip.mp4 [--height 1080 --fps 60]      # upscale and interpolate a generated clip (needs ComfyUI)
 python run.py serve                                       # Studio and API on http://127.0.0.1:8000
 python -m pytest -q                                       # needs requirements-dev.txt, no Blender
 ```

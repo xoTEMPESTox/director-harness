@@ -70,6 +70,7 @@ test("everything that needs a backend opens the connect dialog, never an error",
   await asks(click("Generate"))
   await asks(click("Locked"))
   await asks(click("Add result"))
+  await asks(click("Upscale to 1080p, 60 fps"))
   await asks(() => page.getByRole("radio", { name: "Good" }).first().click())
   await asks(click("Add character"))
   await asks(click("Edit"))

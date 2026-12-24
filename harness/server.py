@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from harness import agent, handoff, pipeline, settings, studio
+from harness import agent, enhance, handoff, pipeline, settings, studio
 from harness.pipeline import Problem
 from harness.providers import PROVIDERS, STAGES
 
@@ -338,6 +338,27 @@ def generate(p: str, s: str, body: Generate):
         job['progress']['done'] = len(STAGES)
         return {'clip': studio.add_clip(p, s, dest, pid)}
     return enqueue(len(STAGES), work)
+
+
+class Enhance(BaseModel):
+    height: int = Field(1080, ge=0, le=2160, multiple_of=2)   # 0 leaves the step out
+    fps: int = Field(60, ge=0, le=120)
+
+
+@app.post('/api/projects/{p}/shots/{s}/clips/{clip}/enhance')
+def enhance_clip(p: str, s: str, clip: str, body: Enhance):
+    source, model = studio.clip_source(p, s, clip)
+    todo = enhance.plan(source, body.height, body.fps)        # before queueing, so a missing model is reported at once
+
+    def work(job):
+        def say(stage, message, done, total):
+            job['progress'].update(done=done, total=total, stage=stage)
+            job['log'].append(message)
+        dest = source.with_name(f'{source.stem}_{todo["name"]}_{uuid.uuid4().hex[:4]}.mp4')
+        enhance.enhance(source, dest, todo, say)
+        job['progress']['done'] = job['progress']['total']
+        return {'clip': studio.add_clip(p, s, dest, model, enhanced={'source': clip, 'settings': todo['settings']})}
+    return enqueue(1, work)
 
 
 # ---------- chat ----------

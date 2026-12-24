@@ -470,6 +470,27 @@ const routes = {
       ["package", "queued", "sampling", "saving"]
     )
   },
+  "POST /api/projects/:p/shots/:s/clips/:id/enhance": ({ project, s, id }) => {
+    const source = shotOf(project, s).clips.find((c) => c.id === id) ?? fail(404, "No such clip")
+    if (source.enhanced) throw new HttpError(400, "That clip is already enhanced.")
+    const lines = ["1 upscaling jobs queued in ComfyUI", "upscaling 1 of 1", "interpolating 1 of 1"]
+    return startJob(
+      lines.length,
+      (n) => lines[n],
+      () => {
+        const made = {
+          ...clip(source.model, "wan_s02.mp4"),
+          enhanced: {
+            source: id,
+            settings: "SeedVR2 7B, 832x480 to 1872x1080; RIFE 4.26, 16 to 60 fps",
+          },
+        }
+        shotOf(project, s).clips.push(made)
+        return { clip: made }
+      },
+      ["queued", "upscaling", "interpolating"]
+    )
+  },
   "GET /api/projects/:p/chat": ({ project }) => project.chat,
   "GET /api/settings": settings,
   "PUT /api/settings": (_, body) => {

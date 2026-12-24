@@ -199,14 +199,27 @@ def clip_dir(project, shot):
 
 def clips(project, shot):
     base = clip_dir(project, shot)
-    return [{**{k: c[k] for k in ('id', 'model', 'verdict', 'note', 'created')}, 'url': url(base / c['file'])}
+    return [{**{k: c[k] for k in ('id', 'model', 'verdict', 'note', 'created')}, 'enhanced': c.get('enhanced'), 'url': url(base / c['file'])}
             for c in read_json(base / 'clips.json', [])]
 
 
-def add_clip(project, shot, file, model, note=''):
-    """Register a video that already lies in the shot's clip folder."""
+def clip_source(project, shot, clip_id):
+    """(file, model) of a clip as the model made it, which is what can be enhanced."""
+    base = clip_dir(project, shot)
+    clip = next((c for c in read_json(base / 'clips.json', []) if c['id'] == clip_id), None)
+    if not clip:
+        raise LookupError(f'No clip {clip_id}')
+    if clip.get('enhanced'):
+        raise Problem('That clip is already enhanced. Enhance its source instead.')
+    return base / clip['file'], clip['model']
+
+
+def add_clip(project, shot, file, model, note='', enhanced=None):
+    """Register a video that already lies in the shot's clip folder. `enhanced` marks a clip made by the enhance step:
+    {'source': id of the clip it was made from, 'settings': what was done}."""
     base = clip_dir(project, shot)
     clip = {'id': uuid.uuid4().hex[:8], 'file': file.name, 'model': model, 'verdict': 'pending', 'note': note,
+            **({'enhanced': enhanced} if enhanced else {}),
             'created': datetime.now().astimezone().isoformat(timespec='seconds')}
     with WRITING:
         write_json(base / 'clips.json', read_json(base / 'clips.json', []) + [clip])
@@ -225,7 +238,8 @@ def judge_clip(project, shot, clip_id, verdict, note):
         clip['verdict'], clip['note'] = verdict, note
         write_json(base / 'clips.json', data)
         if changed and verdict != 'pending':
-            log_trial(project, f'{datetime.now():%Y-%m-%d}, {clip["model"]}, {shot}: {verdict}. {" ".join(note.split())}')
+            extra = f' (enhanced: {clip["enhanced"]["settings"]})' if clip.get('enhanced') else ''
+            log_trial(project, f'{datetime.now():%Y-%m-%d}, {clip["model"]}{extra}, {shot}: {verdict}. {" ".join(note.split())}')
     return next(c for c in clips(project, shot) if c['id'] == clip_id)
 
 

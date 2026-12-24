@@ -28,6 +28,8 @@ export interface Clip {
   verdict: Verdict
   note: string
   created: string
+  /** Set on an upscaled, interpolated copy: the clip it was made from, and how. */
+  enhanced?: { source: string; settings: string } | null
 }
 export interface Shot extends ShotRef {
   blockout: string | null
@@ -57,7 +59,7 @@ export type Assets = Record<string, EntityAsset[] | MediaFile[] | undefined>
 
 export interface Job {
   status: "queued" | "running" | "done" | "error"
-  /** Generating also names the stage it is in. */
+  /** Generating and enhancing also name the stage they are in. */
   progress: { done: number; total: number; stage?: string } | null
   log_tail: string
   outputs: {
@@ -212,6 +214,13 @@ export function createApi(base: string) {
     ) => json<Clip>("PATCH", `${project(p)}/shots/${seg(shot)}/clips/${seg(clip)}`, patch),
     generate: (p: string, shot: string, body: { provider?: string; prompt?: string }) =>
       json<{ job: string }>("POST", `${project(p)}/shots/${seg(shot)}/generate`, body),
+    /** Upscale to 1080p and 60 fps, as a new clip next to the original. */
+    enhance: (p: string, shot: string, clip: string) =>
+      json<{ job: string }>(
+        "POST",
+        `${project(p)}/shots/${seg(shot)}/clips/${seg(clip)}/enhance`,
+        {}
+      ),
 
     chatHistory: (p: string) => json<ChatRecord[]>("GET", `${project(p)}/chat`),
     async *chat(p: string, message: string, signal: AbortSignal): AsyncGenerator<ChatEvent> {

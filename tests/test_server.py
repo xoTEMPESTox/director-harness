@@ -166,6 +166,35 @@ def test_generation_needs_a_provider_and_a_locked_blockout(api, fake_render, mon
     assert seen == ['assembled prompt'] and status['outputs']['clip']['verdict'] == 'pending'
 
 
+def test_an_enhanced_clip_is_a_new_entry_linked_to_its_source(api, repo, monkeypatch):
+    clips = '/api/projects/demo/shots/d2/clips'
+    source = api.post(clips, data={'model': 'Wan'}, files={'file': ('a.mp4', b'raw')}).json()
+    address = f'{clips}/{source["id"]}/enhance'
+
+    def lacking(clip, height, fps):
+        raise server.Problem('ComfyUI lacks: x.safetensors')
+    monkeypatch.setattr(server.enhance, 'plan', lacking)
+    refused = api.post(address, json={})
+    assert refused.status_code == 400 and 'x.safetensors' in refused.json()['detail']
+
+    asked = []
+    monkeypatch.setattr(server.enhance, 'plan',
+                        lambda clip, height, fps: asked.append((height, fps)) or {'name': '1080p_60fps', 'settings': 'SeedVR2; RIFE'})
+    monkeypatch.setattr(server.enhance, 'enhance',
+                        lambda clip, dest, todo, say: (say('upscaling', 'upscaling 1 of 1', 0, 3), dest.write_bytes(b'big')))
+    status = finished(api, api.post(address, json={}).json()['job'])
+    made = status['outputs']['clip']
+    assert asked == [(1080, 60)] and status['progress'] == {'done': 3, 'total': 3, 'stage': 'upscaling'}
+    assert made['enhanced'] == {'source': source['id'], 'settings': 'SeedVR2; RIFE'} and made['model'] == 'Wan'
+    listed = [s for s in api.get('/api/projects/demo/state').json()['shots'] if s['id'] == 'd2'][0]['clips']
+    assert [c['enhanced'] and c['enhanced']['source'] for c in listed] == [None, source['id']]
+    assert sorted(f.read_bytes() for f in (repo / 'out/demo/clips/d2').glob('*.mp4')) == [b'big', b'raw']
+
+    assert 'already enhanced' in api.post(f'{clips}/{made["id"]}/enhance', json={}).json()['detail']
+    api.patch(f'{clips}/{made["id"]}', json={'verdict': 'good', 'note': 'crisp'})
+    assert 'Wan (enhanced: SeedVR2; RIFE), d2: good. crisp' in (repo / 'projects/demo/TRIALS.md').read_text(encoding='utf-8')
+
+
 def test_generation_with_nothing_to_say_is_refused(api, fake_render):
     api.post('/api/projects', json={'id': 'bare'})
     finished(api, api.post('/api/render', json={'project': 'bare', 'shots': ['d2']}).json()['job'])

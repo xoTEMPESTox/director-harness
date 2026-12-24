@@ -30,6 +30,18 @@ ffmpeg -y -i out/<p>/trials/compare/s02_wan.mp4 -vf "fps=2,tile=1x8:padding=4" -
 - If the inputs differ in length, say so: the tail of the longer one is missing.
 - Row by row: camera position, who stands where, the order of events, then the design. Name the row where they part ways.
 
+## Enhance, when the clip is worth showing
+
+```bash
+python run.py enhance out/<p>/trials/wan/s02.mp4              # writes s02_1080p_60fps.mp4 beside it
+python run.py enhance --project <p> --shot s02 --clip <id>    # a clip in the Studio; adds an entry marked "Enhanced"
+```
+
+SeedVR2 upscales it and RIFE adds the frames in between, in your own ComfyUI. `--height 0` or `--fps 0` leaves a step out. Compare
+the raw clip first and keep it: the upscaler sharpens what is there, the model's mistakes and texture noise included. Look at the enhanced
+frames at full size before you call it better. Never enhance a blockout. Render it again larger:
+`python run.py animatic --project <p> --width 1920 --height 1080 --out out/<p>/hd`.
+
 Report what you saw and record it with `trial-log`. The verdict is the user's.
 
 In the Studio chat `--out` has to be inside `out/<p>/`, and ffmpeg is not available: build the video, say that you have not

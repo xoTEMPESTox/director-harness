@@ -50,11 +50,13 @@ export function useJob(slot: string, onDone: (job: Job) => void) {
 }
 export type JobSlot = ReturnType<typeof useJob>
 
-/** What POST /generate reports in `progress.stage`. */
+/** What generating and enhancing report in `progress.stage`. */
 const STAGES: Record<string, string> = {
   package: "Building the package",
   queued: "Waiting in the provider's queue",
   sampling: "Generating the clip",
+  upscaling: "Upscaling the clip",
+  interpolating: "Adding the frames in between",
   saving: "Saving the clip",
 }
 

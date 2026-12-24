@@ -24,6 +24,7 @@ Append under the stage it belongs to (`## Look sheets` or `## Video reskin`):
 - User verdict: "<their words, unedited>"
 - Seen in the frames: <what you saw, set against the blockout: camera, staging, design, anything invented>
 - Takeaway: <one sentence that changes the next run>
+- Enhancement: <only if there is one: tool, model, settings and the new file, as `run.py enhance` prints them>
 ```
 
 Use a table when one setup was run several times with one thing varied.
@@ -33,6 +34,8 @@ Use a table when one setup was run several times with one thing varied.
 - Quote the user's verdict. "Generated slop" tells the next reader more than "quality was suboptimal". With no verdict
   yet, write `User verdict: pending`; never write one for them.
 - Keep the verdict, what you saw and the takeaway apart. The first is a judgement, the second evidence, the third a guess.
+- Judge the model on its raw output. Upscaling and added frames are a separate step that hides or adds detail, so they go on the
+  `Enhancement` line and never under Settings, Output or Seen in the frames.
 - If you only looked at stills, say that the motion was not judged.
 - Write `not recorded` for a setting nobody noted. Do not reconstruct it.
 - Never delete or soften an old entry. If a later run contradicts it, add that to the later one.

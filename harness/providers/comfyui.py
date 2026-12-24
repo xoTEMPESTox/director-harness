@@ -15,6 +15,8 @@ from harness import settings
 from harness.pipeline import Problem
 
 GRAPH = Path(__file__).with_name('wan2_2_fun_control_4step.json')
+FOLDERS = {'UNETLoader': 'diffusion_models', 'VAELoader': 'vae', 'CLIPLoader': 'text_encoders', 'LoraLoaderModelOnly': 'loras',
+           'FrameInterpolationModelLoader': 'frame_interpolation'}      # where ComfyUI looks for each loader's files
 
 
 def call(path, data=None, content_type='application/json'):
@@ -56,43 +58,58 @@ def build(prompt, control, ref, length, seed):
     return g
 
 
-def generate(folder, prompt, dest, say):
-    from harness.pipeline import frame_count
-    control, ref = folder / '1_control_depth.mp4', next(folder.glob('2_image1_*.png'), None)
-    graph = build(prompt, upload(control), ref and upload(ref), frame_count(control), random.randrange(2 ** 32))
-    job = json.loads(call('/prompt', json.dumps({'prompt': graph}).encode()))['prompt_id']
-    say('queued', f'queued in ComfyUI (job {job})')
+def submit(graph):
+    return json.loads(call('/prompt', json.dumps({'prompt': graph}).encode()))['prompt_id']
+
+
+def fetch(job, graph, dest, started=lambda: None, saving=lambda: None):
+    """Wait for a submitted graph and write the video it saved to `dest`."""
     sampling = False                                          # step counts are only sent over ComfyUI's websocket
     while job not in (done := json.loads(call(f'/history/{job}'))):
         if not sampling and any(job in entry for entry in json.loads(call('/queue'))['queue_running']):
             sampling = True
-            say('sampling', 'ComfyUI is sampling and encoding')
+            started()
         time.sleep(3)
     if done[job]['status']['status_str'] != 'success':
         raise Problem('ComfyUI failed: ' + json.dumps(done[job]['status']['messages'])[-800:])
     # only SaveVideo's output: LoadVideo lists the control clip among the outputs too
     saved = done[job]['outputs'][next(k for k, n in graph.items() if n['class_type'] == 'SaveVideo')]
     video = next(f for files in saved.values() for f in files if isinstance(f, dict) and 'filename' in f)
-    say('saving', 'fetching the clip')
+    saving()
     query = urllib.parse.urlencode({k: video[k] for k in ('filename', 'subfolder', 'type')})
     dest.write_bytes(call('/view?' + query))
 
 
-def test():
-    """Every node of the graph exists, and every model file it names is installed."""
-    system = json.loads(call('/system_stats'))['system']
-    missing = []
-    for n in json.loads(GRAPH.read_text(encoding='utf-8')).values():
+def generate(folder, prompt, dest, say):
+    from harness.pipeline import frame_count
+    control, ref = folder / '1_control_depth.mp4', next(folder.glob('2_image1_*.png'), None)
+    graph = build(prompt, upload(control), ref and upload(ref), frame_count(control), random.randrange(2 ** 32))
+    job = submit(graph)
+    say('queued', f'queued in ComfyUI (job {job})')
+    fetch(job, graph, dest, lambda: say('sampling', 'ComfyUI is sampling and encoding'),
+          lambda: say('saving', 'fetching the clip'))
+
+
+def missing(path):
+    """What this ComfyUI lacks to run a graph file: nodes, and model files with the folder each belongs in."""
+    lacks = []
+    for n in json.loads(path.read_text(encoding='utf-8')).values():
         kind = n['class_type']
         info = json.loads(call('/object_info/' + kind)).get(kind)
         if not info:
-            missing.append(f'node {kind}')
+            lacks.append(f'node {kind}')
             continue
         for field, value in n['inputs'].items():
             if str(value).endswith('.safetensors'):
                 spec = info['input']['required'][field]       # [[names]] or, in newer nodes, ["COMBO", {"options": [names]}]
                 if value not in (spec[0] if isinstance(spec[0], list) else spec[1]['options']):
-                    missing.append(value)
-    if missing:
-        raise Problem('ComfyUI is running but lacks: ' + ', '.join(missing))
+                    lacks.append(f'{value} in models/{FOLDERS[kind]}' if kind in FOLDERS else value)
+    return lacks
+
+
+def test():
+    """Every node of the graph exists, and every model file it names is installed."""
+    system = json.loads(call('/system_stats'))['system']
+    if lacks := missing(GRAPH):
+        raise Problem('ComfyUI is running but lacks: ' + ', '.join(lacks))
     return f'ComfyUI {system.get("comfyui_version", "")} is ready, all models found.'

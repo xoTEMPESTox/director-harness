@@ -59,6 +59,7 @@ export function createExampleApi(): Api {
     addClip: needsBackend,
     updateClip: needsBackend,
     generate: needsBackend,
+    enhance: needsBackend,
     // eslint-disable-next-line require-yield -- it has nothing to stream
     async *chat() {
       throw new NeedsBackendError()

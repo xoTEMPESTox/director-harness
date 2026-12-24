@@ -73,6 +73,14 @@ test("the whole flow: references, render, chat, lock, handoff, generate, add res
     timeout: 20_000,
   })
 
+  // Enhance it: a second entry, which cannot be enhanced again, next to the untouched original
+  const wan = page.getByRole("article", { name: "Wan 2.2 (ComfyUI)" })
+  await wan.getByRole("button", { name: "Upscale to 1080p, 60 fps" }).click()
+  await expect(wan.getByText("Enhanced", { exact: true })).toBeVisible({ timeout: 20_000 })
+  await expect(wan).toHaveCount(2)
+  await expect(wan.getByText(/Made from Wan 2\.2 .*SeedVR2 7B/)).toBeVisible()
+  await expect(wan.getByRole("button", { name: "Upscale to 1080p, 60 fps" })).toHaveCount(1)
+
   // Bring back a clip and mark it good
   await page.getByRole("button", { name: "Add result" }).click()
   await page.locator("input[type=file]").last().setInputFiles(media("clip.mp4"))

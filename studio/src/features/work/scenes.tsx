@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { CheckIcon, ClapperboardIcon, UploadIcon } from "lucide-react"
+import { CheckIcon, ClapperboardIcon, ScalingIcon, UploadIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { SectionTitle, VideoThumb, VideoViewer } from "@/components/media"
@@ -11,11 +11,19 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { AddResultDialog } from "@/features/work/add-result"
 import { useUpdateClip, VerdictButtons } from "@/features/work/clip-verdict"
 import { Compare } from "@/features/work/compare"
-import { JobProgress, useJob } from "@/features/work/job"
+import { JobProgress, useJob, type JobSlot } from "@/features/work/job"
 import { PromptBar } from "@/features/work/prompt-bar"
 import type { Clip, ProjectState, Shot } from "@/lib/api"
-import { useApi, useBackend, useNeedsBackend, useWorkspace } from "@/lib/backend"
-import { currentPick, sortedClips } from "@/lib/shots"
+import {
+  useAction,
+  useApi,
+  useBackend,
+  useNeedsBackend,
+  useProjectId,
+  useSettings,
+  useWorkspace,
+} from "@/lib/backend"
+import { canEnhance, currentPick, sortedClips } from "@/lib/shots"
 import { cn } from "@/lib/utils"
 
 export function ScenesStage({ project }: { project: ProjectState }) {
@@ -92,6 +100,10 @@ function ShotWork({ shot }: { shot: Shot }) {
     if (job.outputs?.clip) setChosen(job.outputs.clip.id)
     toast.success(`New clip for ${shot.id}`)
   })
+  const enhanceJob = useJob(`enhance/${shot.id}`, (job) => {
+    if (job.outputs?.clip) setChosen(job.outputs.clip.id)
+    toast.success(`Enhanced clip for ${shot.id}`)
+  })
   const clips = sortedClips(shot)
   const pick = currentPick(shot)
   const shown = clips.find((c) => c.id === chosen) ?? pick ?? clips[0]
@@ -148,6 +160,7 @@ function ShotWork({ shot }: { shot: Shot }) {
           )}
 
           <JobProgress slot={generateJob} label="Generating" />
+          <JobProgress slot={enhanceJob} label="Enhancing" />
 
           {clips.length > 0 && (
             <section aria-label="Clips" className="flex flex-col gap-3">
@@ -161,6 +174,7 @@ function ShotWork({ shot }: { shot: Shot }) {
                       isShown={clip.id === shown?.id}
                       isPick={clip.id === pick?.id}
                       onShow={() => setChosen(clip.id)}
+                      enhanceJob={enhanceJob}
                     />
                   </li>
                 ))}
@@ -193,13 +207,23 @@ function ClipRow({
   isShown,
   isPick,
   onShow,
+  enhanceJob,
 }: {
   shot: Shot
   clip: Clip
   isShown: boolean
   isPick: boolean
   onShow: () => void
+  enhanceJob: JobSlot
 }) {
+  const api = useApi()
+  const projectId = useProjectId()
+  const settings = useSettings()
+  const enhance = useAction("Couldn't start enhancing", {
+    mutationFn: () => api.enhance(projectId, shot.id, clip.id),
+    onSuccess: ({ job: id }) => enhanceJob.start(id),
+  })
+  const source = shot.clips.find((c) => c.id === clip.enhanced?.source)
   const { media } = useApi()
   const { example } = useBackend()
   const update = useUpdateClip(shot.id, clip)
@@ -227,6 +251,7 @@ function ClipRow({
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
           <h3 className="truncate text-sm font-medium">{clip.model}</h3>
+          {clip.enhanced && <Badge variant="secondary">Enhanced</Badge>}
           {isPick && <Badge className="bg-good-soft text-good">Current pick</Badge>}
           {!Number.isNaN(created.getTime()) && (
             <time dateTime={clip.created} className="text-xs text-muted-foreground max-sm:hidden">
@@ -247,6 +272,26 @@ function ClipRow({
           onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
           className="border-transparent bg-transparent px-1.5 hover:border-input dark:bg-transparent"
         />
+        {clip.enhanced && (
+          <p className="px-1.5 text-xs text-muted-foreground">
+            {source
+              ? `Made from ${source.model}, ${day.format(new Date(source.created))}. `
+              : "Not the model's own output. "}
+            {clip.enhanced.settings}.
+          </p>
+        )}
+        {canEnhance(clip, settings.data) && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="self-start text-muted-foreground"
+            disabled={enhanceJob.isActive || enhance.isPending}
+            onClick={() => enhance.mutate()}
+          >
+            <ScalingIcon />
+            Upscale to 1080p, 60 fps
+          </Button>
+        )}
       </div>
     </article>
   )
