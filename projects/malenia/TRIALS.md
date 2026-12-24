@@ -45,3 +45,39 @@ What was tried for each stage, with the verdict. Outputs are in `out/` and `asse
 - All four 10 s clips side by side: `out/malenia/trials/compare/` (0 = blockouts, 1-2 = Gemini, 3-4 = Wan).
 - User verdict on the joined mannequin takes (`wan_full_s01_s02_s03.mp4`): "this is literal trash, what am I even seeing".
 - Takeaway: depth control is obeyed so literally that the result inherits the blockout's shapes, so blockout detail matters a lot here (mannequin beats boxes), and one reference image dominates the background. Opposite failure to Gemini, which follows the look but not the camera.
+
+### MiniMax-H3 ref2va + Fun ControlNet Union 2.0, depth (local ComfyUI 0.49.3), 24 Dec 2026 - follows camera, look close to the sheets, one failed take
+
+- Why this model: of the open weights checked on 24 Dec 2026 it is the one that takes a control video and up to 9 reference images together and makes 10 s in one pass, cuts included. Sources: model cards `MiniMaxAI/MiniMax-H3` and `alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0`, `docs.comfy.org/tutorials/video/minimax/`. Not used: LTX-2.5 and its Layout-To-Render and Ingredients LoRAs (gated download, not run); Wan 3 (no open weights).
+- Licence: MiniMax H3 Community License excludes the EU, UK, South Korea and USA, and its section V.4 covers displaying outputs there, so check it before putting a clip on a public page.
+- Models and precision: `minimax_h3_ref2va_pruned_int8_convrot`, `minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot`, `qwen3vl_32b_minimax_h3_int8_convrot`, `minimax_h3_video_vae_fp16`. int8_convrot is the build Comfy-Org recommends and it runs on the 24 GB card; no full-precision run was made to compare.
+- Inputs: a 24 fps depth clip per blockout, `out/malenia/trials/minimax_h3/control_depth_{mannequin,oldstyle}_10s_24fps.mp4` (new render from the .blend files with `blend_depth.py`, fog and light shafts hidden, same cuts as the blockouts), and four images in `out/malenia/trials/minimax_h3/refs/`: hero front, hero back and boss front cropped from the Gemini sheets, and the Gemini arena. Earlier Wan takes had one image each, so this is the same source art but not the same number of images.
+- Prompts: `ComfyUI/user/api_workflows/h3_prompts.json`, in H3's documented reference format, without timecodes. Runner: `run_h3.py` there.
+- Settings: 243 frames at 24 fps, res_multistep/simple, shift 12 (default), no guidance, no LoRA, control strength 1.0, seed 2001.
+
+| Take (`out/malenia/trials/minimax_h3/`) | Size, steps | Depth control | Run time | Peak VRAM (whole card) |
+|---|---|---|---|---|
+| `mannequin_draft_depth1.0_seed2001` | 864x480, 20 | all steps | 474 s | 21.6 GB |
+| `mannequin_draft_depth_end0.4_seed2001` | 864x480, 20 | first 40 % | 418 s | 22.3 GB |
+| `oldstyle_draft_depth1.0_seed2001` | 864x480, 20 | all steps | 472 s | 22.3 GB |
+| `oldstyle_draft_depth_end0.4_seed2001` | 864x480, 20 | first 40 % | 451 s | not recorded |
+| `mannequin_768p_30step_depth1.0_seed2001` (prompt `mannequin_v2`) | 1344x768, 30 | all steps | 2987 s | 22.1 GB |
+
+- User verdict: pending
+- Seen in the frames (stills one second apart, motion not judged):
+  - Mannequin drafts: gate walk, over-the-shoulder reveal and boss shot are staged as in the blockout. Cape, hair and fur are real shapes, nothing slab-like. Faults: hat turns tan in the reveal; the brim fills the frame as the camera passes it. With depth on for 40 % the hat tip, hair and staff are nearer the sheet, but the boss stands upright where the blockout has her crouched.
+  - Box drafts: the boxes became full characters. Faults: the boss is already in frame during the leap; the arena image, including its Gemini star mark, is copied as the background of the two-shot (star seen with depth on all steps); the cut to the last shot comes about 1 s late.
+  - Mannequin 768p: failed in the first shot. Two witches walk in, one from the front image and one from the back image, and the one on the blockout's mark faces away. Star mark visible in the reveal; hat drifts from tan to white. The boss shot is the best so far.
+- Takeaway: with front and back views of one character attached, the prompt has to say she is alone and which side the camera sees; crop marks off every reference image.
+
+## Display upscale of the site's clips, 24 Dec 2026
+
+Not a model run, and no part of the results above: the verdicts and notes are about the raw clips, which are untouched.
+
+- What: every generated clip on the docs site and in the Studio example, upscaled for display. Gemini 1280x720 to 1920x1080, Wan 832x480 to 1872x1080.
+- Tool: SeedVR2 7B (`seedvr2_7b_int8_convrot`, VAE `seedvr2_ema_vae_fp16`, from `Comfy-Org/SeedVR2`, Apache-2.0) with the nodes built into ComfyUI 0.49.3, local.
+- Settings, the same for all: lanczos resize to the target size first, 1 step, CFG 1, euler/simple, denoise 1, seed 0, colour correction `lab`, 29 frames per chunk with an overlap of 2 (21 frames for the home page hero). Clips with cuts were split at the cuts.
+- Home page hero only: played at about half speed, forwards and back, at 60 fps. The in-between frames of the reskin are interpolated with RIFE 4.26 at the midpoint and scaled linearly in time, on the CPU. Those of the blockout are rendered.
+- Blockouts are not upscaled. They were rendered again at 1920x1080: `python run.py animatic --project malenia --width 1920 --height 1080 --out out/malenia/hd`.
+- Outputs: `out/malenia/trials/upscaled_1080p/`.
+- Seen at 100 percent: much sharper than a plain resize, and closest to the source of the three SeedVR2 builds tried (3B, the older 3B, 7B). It also makes the woven texture and speckle in the Wan clips more visible, on the face in s01 too.

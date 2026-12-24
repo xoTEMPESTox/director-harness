@@ -29,7 +29,8 @@ cavern. I ran this Gemini clip by hand from a handoff package.*
 3. **Lock** the blockout once I approve it.
 4. **Reskin** it with a video model. The harness renders a depth pass or a clean clip, picks the reference images, writes the prompt, runs the
    model and saves the clip.
-5. **Compare** the clip with its blockout and **log** the run. The next pass starts from what it taught.
+5. **Enhance**, optionally: upscale the clip to 1080p and 60 fps in ComfyUI. The raw clip stays next to it.
+6. **Compare** the clip with its blockout and **log** the run. The next pass starts from what it taught.
 
 ![Code render, depth pass and the Wan 2.2 reskin of the same lunge](docs/assets/img/auto_d2.webp)
 
@@ -43,9 +44,28 @@ cavern. I ran this Gemini clip by hand from a handoff package.*
 | fal.ai, Seedance 2.6 | Automatic, hosted | Paid per clip | Wired in, **not yet run live**. Written from its docs; the request format is tested |
 | Web tools such as Gemini or Dreamina | By hand, from a generated package | Whatever the tool costs | The Gemini clips were made by hand from an early version of this package. Dreamina has not been run |
 
+### Enhance a clip
+
+```bash
+python run.py enhance path/to/clip.mp4      # writes clip_1080p_60fps.mp4 beside it
+```
+
+Or press **Upscale to 1080p, 60 fps** on a clip in the Studio. SeedVR2 7B upscales, RIFE 4.26 adds the frames in between, and both run free
+in your own ComfyUI. `--height 0` or `--fps 0` leaves a step out. Put these files in ComfyUI's `models/` folder; the command names any that
+are missing:
+
+| File | Folder | From |
+|---|---|---|
+| `seedvr2_7b_int8_convrot.safetensors` | `diffusion_models` | [Comfy-Org/SeedVR2](https://huggingface.co/Comfy-Org/SeedVR2) |
+| `seedvr2_ema_vae_fp16.safetensors` | `vae` | [Comfy-Org/SeedVR2](https://huggingface.co/Comfy-Org/SeedVR2) |
+| `rife_v4.26.safetensors` | `frame_interpolation` | [Comfy-Org/frame_interpolation](https://huggingface.co/Comfy-Org/frame_interpolation) |
+
+It sharpens what is there, texture noise included, so models are judged on their raw clips. Blockouts are not upscaled but rendered again
+larger: `python run.py animatic --project demo --width 1920 --height 1080 --out out/demo/hd`.
+
 ## What the runs taught me
 
-![The same opening three ways: blockout, Gemini, Wan 2.2](docs/assets/img/compare_mannequin.gif)
+![The same opening three ways: blockout, Gemini, Wan 2.2](docs/assets/img/compare_mannequin.webp)
 
 *Blockout, Gemini, Wan 2.2. Gemini was given the first eight seconds, so its last two are its own.*
 
@@ -210,7 +230,7 @@ They stub rendering, so Blender and ffmpeg are not needed. They cover shot parsi
 ```text
 .claude/skills, .claude/agents    procedures and subagent roles
 CLAUDE.md                         rules every agent session loads
-run.py                            command line: animatic, sheet, depth, handoff, compare, serve
+run.py                            command line: animatic, sheet, depth, handoff, compare, enhance, serve
 harness/                          the DSL (kit.py), pipeline, handoff, chat agent, API, providers
 projects/demo                     ten-second duel, no assets needed
 projects/malenia                  the worked example: brief, shots, looks, trial log

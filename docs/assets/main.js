@@ -175,7 +175,7 @@ document.querySelectorAll('video[data-inview]').forEach(v => {
   inView.observe(v.closest('.wipe-stage') || v);
 });
 
-// Harness page: the five steps of the cycle, shown on one frame.
+// Harness page: the six steps of the cycle, shown on one frame.
 document.querySelectorAll('.cycle').forEach(cycle => {
   const steps = [...cycle.querySelectorAll('.cycle-step')];
   cycle.show = n => {

@@ -76,13 +76,15 @@
     <li><button type="button" class="cycle-step"><strong>2. Block out</strong> Agents write the scene as Python and render it in Blender, pass after pass, until I approve. A simple scene is finished here: the code render is the video.</button></li>
     <li><button type="button" class="cycle-step"><strong>3. Lock</strong> The approved shots are frozen, so every clip made from them is comparable.</button></li>
     <li><button type="button" class="cycle-step"><strong>4. Reskin</strong> A video model paints over the plan, automatically through a provider or by hand from a generated package.</button></li>
-    <li><button type="button" class="cycle-step"><strong>5. Compare and log</strong> The clip is judged beside its blockout, and the lesson goes into the log the agents read before the next run.</button></li>
+    <li><button type="button" class="cycle-step"><strong>5. Enhance</strong> Optional. A clip worth showing is upscaled to 1080p and 60 fps on my own machine. The raw clip stays beside it.</button></li>
+    <li><button type="button" class="cycle-step"><strong>6. Compare and log</strong> The clip is judged beside its blockout, and the lesson goes into the log the agents read before the next run.</button></li>
   </ol>
   <div class="cycle-view" aria-hidden="true">
     <img class="cv-clay" src="assets/img/s02_clay.webp" alt="" width="1920" height="1080">
     <img class="cv-colour" src="assets/img/s02_reskin.webp" alt="" width="1920" height="1080">
     <div class="cv-plan"><b>s02, reveal, 4.0 s</b><span>Out of the fog, craning up and round her left shoulder to find the boss waiting across the cavern.</span></div>
     <div class="cv-lock"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8ecbff" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>"locked": true</span></div>
+    <div class="cv-lock cv-enhance"><span>1080p, 60 fps</span></div>
     <div class="cv-log">The over-the-shoulder reveal lines up with the blockout, and both characters match their sheets.</div>
   </div>
 </div>
@@ -231,6 +233,7 @@
   </tbody>
 </table>
 </div>
+<p>A finished clip can then go through one more step, <code>python run.py enhance</code> or a button on the clip in the Studio. SeedVR2 upscales it to 1080p and RIFE adds frames in between up to 60 fps, both free and in the same local ComfyUI. The result is a new clip marked “Enhanced” and linked to the raw one, because the model is judged on its raw output. A blockout is never upscaled: Blender renders it again at the larger size.</p>
 <p>A provider is one small Python file with a <code>generate</code> and a <code>test</code> function, so adding a model does not touch the rest of the cycle.</p>
 
 <h2 id="review">The review loop</h2>
