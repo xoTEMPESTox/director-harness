@@ -270,6 +270,13 @@ export async function probeBackend(base: string): Promise<"ok" | "refused" | "ot
 const isLocal = (host: string) => ["localhost", "127.0.0.1"].includes(host)
 export const isLocalPage = isLocal(location.hostname)
 
+/** Every backend trusts these without STUDIO_ORIGINS: the same list as OFFICIAL in harness/server.py. */
+const OFFICIAL_ORIGINS = [
+  "https://director-harness.priyanshusah.com",
+  "https://director-harness.vercel.app",
+]
+export const isOfficialPage = OFFICIAL_ORIGINS.includes(location.origin)
+
 /**
  * Chrome asks the visitor before a public page may call localhost. Looking for a backend in the background must
  * not be what triggers that question, so until it has been answered only the Connect button makes the call.

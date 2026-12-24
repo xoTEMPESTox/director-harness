@@ -8,7 +8,9 @@
   <meta property="og:title" content="The harness: an end-to-end video-to-video cycle run by agents | director-harness">
   <meta property="og:description" content="How the agents take a reference video to a reskinned clip: roles, skills with checks, the Blender DSL, the automated reskin step, the review loop and the cost rules.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:url" content="https://director-harness.priyanshusah.com/harness.html">
+  <meta property="og:image" content="https://director-harness.priyanshusah.com/assets/img/og.jpg">
+  <link rel="canonical" href="https://director-harness.priyanshusah.com/harness.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -77,8 +79,8 @@
     <li><button type="button" class="cycle-step"><strong>5. Compare and log</strong> The clip is judged beside its blockout, and the lesson goes into the log the agents read before the next run.</button></li>
   </ol>
   <div class="cycle-view" aria-hidden="true">
-    <img class="cv-clay" src="assets/img/s02_clay.webp" alt="" width="1280" height="720">
-    <img class="cv-colour" src="assets/img/s02_reskin.webp" alt="" width="1280" height="720">
+    <img class="cv-clay" src="assets/img/s02_clay.webp" alt="" width="1920" height="1080">
+    <img class="cv-colour" src="assets/img/s02_reskin.webp" alt="" width="1920" height="1080">
     <div class="cv-plan"><b>s02, reveal, 4.0 s</b><span>Out of the fog, craning up and round her left shoulder to find the boss waiting across the cavern.</span></div>
     <div class="cv-lock"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8ecbff" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>"locked": true</span></div>
     <div class="cv-log">The over-the-shoulder reveal lines up with the blockout, and both characters match their sheets.</div>
@@ -148,7 +150,7 @@
 <p>All the video that comes from code goes through this layer, whether it is the final render or the plan for a reskin. Raw Blender Python is too low-level for an agent to direct with. It spends its attention on keyframe plumbing and the staging suffers. So the agent writes against <code>kit.py</code>, under 800 lines, with the verbs a director would use: <code>place</code>, <code>walk</code>, <code>leap</code>, <code>clip</code>, <code>pose</code>, <code>shoot</code>.</p>
 <p>A whole shot fits on a screen. In this one the boss lifts her head for her line while the camera pushes in on an arc. Each waypoint is a time, an eye position, a target and a lens:</p>
 <figure class="synced">
-  <video controls muted loop playsinline preload="none" data-inview width="960" height="540"
+  <video controls muted loop playsinline preload="none" data-inview width="1920" height="1080"
          poster="assets/video/shot_s03.jpg" src="assets/video/shot_s03.mp4" aria-label="Grey blockout of shot s03: the boss lifts her head while the camera moves in"></video>
   <figcaption>The shot this code renders. The camera waypoint and the pose in use light up as it plays.</figcaption>
 <div class="code-block">
@@ -182,7 +184,7 @@
 </div>
 <p>A camera waypoint can also ride a moving figure. Here the camera starts at ground level beside her foot, then travels with the lunge at hip height. The first and last waypoints sit just outside the shot, so the camera is already moving at each cut:</p>
 <figure class="synced">
-  <video controls muted loop playsinline preload="none" data-inview width="960" height="540"
+  <video controls muted loop playsinline preload="none" data-inview width="1920" height="1080"
          poster="assets/video/shot_f1.jpg" src="assets/video/shot_f1.mp4" aria-label="Grey blockout of shot f1: the camera starts at the hero’s foot and travels with the lunge"></video>
   <figcaption>Shot f1, from the ground up. Waypoints that ride her hips take over once she leaps.</figcaption>
 <div class="code-block">
@@ -215,7 +217,7 @@
   <li><strong>Save.</strong> Fetch the clip and add it to the shot, next to its blockout, with a verdict of “pending”.</li>
 </ol>
 <figure class="media wipe" data-panes="Code render|Depth pass|Reskin: Wan 2.2, local" data-start="2">
-  <video controls muted loop playsinline preload="none" data-inview width="2496" height="480"
+  <video controls muted loop playsinline preload="none" data-inview width="4056" height="780"
          poster="assets/video/auto_d2.jpg" src="assets/video/auto_d2.mp4" aria-label="Code render, depth pass and Wan 2.2 reskin of the same lunge playing together"></video>
   <figcaption><strong>Shot d2 of the demo, made by that call.</strong> The code render, the depth pass the model is given, and the Wan 2.2 clip that came back. The lunge, the camera and the columns match.</figcaption>
 </figure>
@@ -234,7 +236,7 @@
 <h2 id="review">The review loop</h2>
 <p>Render, contact sheet, notes, next pass. The contact sheet matters most. An agent cannot watch a video, but it can look at a grid of stills, and so can I in five seconds.</p>
 <figure class="media">
-  <img src="assets/img/contact_sheet.webp" alt="Contact sheet of nine blockout frames, each labelled with its shot id, title and length" width="1400" height="788" loading="lazy">
+  <img src="assets/img/contact_sheet.webp" alt="Contact sheet of nine blockout frames, each labelled with its shot id, title and length" width="2400" height="1350" loading="lazy">
   <figcaption>A contact sheet from a recent pass. The shot id, title and length are burned into every frame, so a note can say “F3” and nobody has to guess.</figcaption>
 </figure>
 <p>My notes are plain sentences. The agent’s job is to find the line of code each one lands on:</p>
@@ -246,12 +248,12 @@
 <h3>What the passes changed</h3>
 <div class="media-grid">
 <figure class="media">
-  <video controls muted loop playsinline preload="none" width="960" height="540"
+  <video controls muted loop playsinline preload="none" width="1920" height="1080"
          poster="assets/video/blockout_first.jpg" src="assets/video/blockout_first.mp4" aria-label="First blockout pass with box figures"></video>
   <figcaption><strong>First pass.</strong> Box figures on an open plane. The first three shots are missing because later versions replaced them.</figcaption>
 </figure>
 <figure class="media">
-  <video controls muted loop playsinline preload="none" width="960" height="540"
+  <video controls muted loop playsinline preload="none" width="1920" height="1080"
          poster="assets/video/blockout_current.jpg" src="assets/video/blockout_current.mp4" aria-label="Current blockout pass with mannequins"></video>
   <figcaption><strong>Current pass.</strong> Mannequins with real motion clips, a cavern set, 13 shots, 57.5 seconds.</figcaption>
 </figure>

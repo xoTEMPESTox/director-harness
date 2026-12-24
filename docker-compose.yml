@@ -1,6 +1,8 @@
-# docker compose up, then open http://localhost:8000. Every setting is optional and explained in .env.example.
+# For a clone of the repo. `docker compose up` pulls the published image, `docker compose up --build` builds this folder.
+# Then open http://localhost:8000. Every setting is optional and explained in .env.example.
 services:
   studio:
+    image: ghcr.io/xotempestox/director-harness
     build: .
     ports:
       - "127.0.0.1:8000:8000"            # this machine only: the API can run an agent and spend API credit

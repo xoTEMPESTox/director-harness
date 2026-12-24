@@ -15,7 +15,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Command } from "@/features/shell/disconnected"
-import { FALLBACK, isLocalPage, probeBackend } from "@/lib/api"
+import { FALLBACK, isLocalPage, isOfficialPage, probeBackend } from "@/lib/api"
 import { normaliseAddress, useBackend } from "@/lib/backend"
 import { SITE_ROOT } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -41,6 +41,14 @@ export function ExampleNotice({ className }: { className?: string }) {
     </button>
   )
 }
+
+/** Pulls and starts the published image. A self-hosted copy of this page has to be named, or the backend refuses it. */
+const RUN = [
+  "docker run --rm --name director-harness -p 127.0.0.1:8000:8000",
+  "-v director-projects:/app/projects -v director-out:/app/out -v director-settings:/app/.studio",
+  ...(isLocalPage || isOfficialPage ? [] : [`-e STUDIO_ORIGINS=${location.origin}`]),
+  "ghcr.io/xotempestox/director-harness",
+].join(" ")
 
 /** The one answer to everything the example can't do. Closes by itself when a backend shows up. */
 export function ConnectDialog() {
@@ -87,7 +95,9 @@ function ConnectForm() {
       : !next
         ? "That isn't a web address."
         : found === "refused" && !isLocalPage
-          ? "Something is running there, but it doesn't answer this page yet. Add the STUDIO_ORIGINS line above to its .env file and restart it."
+          ? isOfficialPage
+            ? "Something is running there, but it doesn't answer this page. If it is an older copy of the project, update it with docker pull, or git pull in a clone, and start it again."
+            : "Something is running there, but it doesn't answer this page yet. Stop it and start it with the command above, which names this page."
           : found === "other" || found === "refused"
             ? "That address answered, but it is not a Studio backend."
             : `Nothing answered at ${next}. Is it running${isLocalPage ? "" : ", and may this page reach your local network"}?`
@@ -95,23 +105,15 @@ function ConnectForm() {
   return (
     <form onSubmit={submit} className="contents">
       <div className="flex flex-col gap-2">
-        <h3 className="font-medium">1. Start it in the project folder</h3>
-        {!isLocalPage && (
-          <>
-            <p className="text-pretty text-muted-foreground">
-              It only answers pages it knows, so first add this site to the <code>.env</code> file:
-            </p>
-            <Command text={`STUDIO_ORIGINS=${location.origin}`} />
-          </>
-        )}
-        <Command text="docker compose up --build" />
+        <h3 className="font-medium">1. Start it with Docker</h3>
+        <Command text={RUN} />
         <p className="text-muted-foreground">
-          No copy of the project yet?{" "}
+          The first start downloads about 1 GB. You can also{" "}
           <a
             href={`${SITE_ROOT}studio.html#launch`}
             className="text-foreground underline underline-offset-3"
           >
-            Get it first
+            build it from the source
           </a>
           .
         </p>

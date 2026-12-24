@@ -42,7 +42,8 @@ thumbnails show the first frame there.
   `NeedsBackendError`, and `useAction` answers that with the connect dialog.
 - **With a backend** it goes live. The page keeps looking at the saved address, `http://localhost:8000` by default, and
   switches by itself. In Chrome a public page needs permission for that, so there it waits for the first click on Connect.
-- The backend has to know the site: `STUDIO_ORIGINS=https://your.site` in its `.env`. Pages on localhost are always allowed.
+- The backend always allows pages on localhost and the official site, <https://director-harness.priyanshusah.com>. If you host
+  your own copy, add it to the backend's `.env`: `STUDIO_ORIGINS=https://your.site`.
 
 `npm run build` leaves the example and the site bar out. That is the build the backend serves.
 
@@ -65,7 +66,7 @@ For the Studio on its own, without the docs site and the example. Only the page 
 1. Import the repo and set **Root Directory** to `studio`. Vercel detects Vite: build `npm run build`, output `dist`.
 2. The page looks for a backend on `http://localhost:8000`. Set `VITE_BACKEND_URL` at build time for another default;
    each visitor can also change the address in Settings.
-3. The backend only answers pages it knows. Add the site to the `.env` next to `docker-compose.yml`, then restart it:
+3. The backend only answers pages it knows. Add your site to the `.env` next to `docker-compose.yml`, then restart it:
    `STUDIO_ORIGINS=https://studio.example.com`. The page shows this line if it is refused.
 
 Chrome and Edge may ask for permission to reach the local network. Safari blocks an https page from calling

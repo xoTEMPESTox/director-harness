@@ -166,3 +166,26 @@ for (const scheme of ["dark", "light"] as const) {
     expect(await same()).toBe(first)
   })
 }
+
+test("only a self-hosted copy asks for STUDIO_ORIGINS", async ({ page }) => {
+  for (const [origin, lines] of [
+    ["https://director-harness.priyanshusah.com", 0],
+    ["https://director-harness.vercel.app", 0],
+    ["https://studio.example", 1],
+  ] as const) {
+    await page.route(`${origin}/**`, async (route) =>
+      route.fulfill({
+        response: await route.fetch({
+          url: route.request().url().replace(origin, "http://localhost:5198"),
+        }),
+      })
+    )
+    await page.goto(`${origin}/studio/`)
+    await page
+      .getByRole("button", { name: /Example project, read-only/ })
+      .first()
+      .click()
+    await expect(dialog(page).getByText("ghcr.io/xotempestox/director-harness")).toBeVisible()
+    await expect(dialog(page).getByText(`STUDIO_ORIGINS=${origin}`)).toHaveCount(lines)
+  }
+})

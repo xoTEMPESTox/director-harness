@@ -8,7 +8,9 @@
   <meta property="og:title" content="Reskin trials: what each video model does with a blockout | director-harness">
   <meta property="og:description" content="Measured results from an end-to-end video-to-video harness: what Gemini video and Wan 2.2 Fun Control keep from a blockout, with clips, settings and what each run taught.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:url" content="https://director-harness.priyanshusah.com/trials.html">
+  <meta property="og:image" content="https://director-harness.priyanshusah.com/assets/img/og.jpg">
+  <link rel="canonical" href="https://director-harness.priyanshusah.com/trials.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -113,21 +115,21 @@
 </div>
 
 <h2 id="gemini">Gemini video</h2>
-<p>I ran these by hand in the Gemini web app. The first run got 8 seconds of the mannequin blockout, three look sheets, and a prompt saying the video is a stand-in for camera and staging.</p>
+<p>I ran these by hand in the Gemini web app. The first run got 8 seconds of the mannequin blockout, three look sheets, and a prompt saying the video is a stand-in for camera and staging. Blockouts are rendered at 1080p.</p>
 <figure class="media wipe" data-panes="Blockout|Gemini">
-  <video controls muted loop playsinline preload="none" data-inview width="1664" height="468"
+  <video controls muted loop playsinline preload="none" data-inview width="3840" height="1080"
          poster="assets/video/cycle.jpg" src="assets/video/cycle.mp4" aria-label="Blockout and its Gemini reskin playing together"></video>
   <figcaption><strong>The strongest shot.</strong> The over-the-shoulder reveal lines up with the blockout, and both characters match their sheets.</figcaption>
 </figure>
 <p>Not all of it held. In the opening shot the hero walks away from the camera, not towards it, and the model added a burst of light to cover the cut. The second run used the older box blockout and a shot-by-shot prompt that named the blue box as the hero and the pink box as the boss.</p>
 <div class="media-grid">
 <figure class="media">
-  <video controls muted loop playsinline preload="none" width="960" height="540"
+  <video controls muted loop playsinline preload="none" width="1920" height="1080"
          poster="assets/video/gemini_mannequin.jpg" src="assets/video/gemini_mannequin.mp4" aria-label="Gemini result from the mannequin blockout"></video>
   <figcaption><strong>From the mannequin blockout, whole clip.</strong> Costumes and cavern follow the sheets. The gate shot is Gemini’s own staging, and so is the close-up after the eight seconds it was given.</figcaption>
 </figure>
 <figure class="media">
-  <video controls muted loop playsinline preload="none" width="960" height="540"
+  <video controls muted loop playsinline preload="none" width="1920" height="1080"
          poster="assets/video/gemini_boxes.jpg" src="assets/video/gemini_boxes.mp4" aria-label="Gemini result from the box blockout"></video>
   <figcaption><strong>From the box blockout.</strong> Full characters from plain boxes, in roughly the planned shot order. Framing, action and sparks are partly invented.</figcaption>
 </figure>
@@ -138,22 +140,22 @@
 <p>This one runs locally in ComfyUI, free and repeatable. These takes came from the first round, before the harness could queue the job itself. The model gets one reference image per take and a depth pass rendered straight from the shot’s <code>.blend</code> file, at 832×480 and 16 fps. Every pair below has the blockout on the left. Move across a picture to wipe between the two.</p>
 <div class="media-grid">
 <figure class="media wipe" data-panes="Blockout|Wan 2.2">
-  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
+  <video controls muted loop playsinline preload="none" data-inview width="3744" height="1080"
          poster="assets/video/wan_s03.jpg" src="assets/video/wan_s03.mp4" aria-label="Blockout beside Wan result, boss waiting"></video>
   <figcaption><strong>Boss waiting, 20 steps.</strong> Camera and pose followed almost exactly. The cape is a rigid slab because the blockout had one, and the background comes from the reference image, not from the prompt.</figcaption>
 </figure>
 <figure class="media wipe" data-panes="Blockout|Wan 2.2">
-  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
+  <video controls muted loop playsinline preload="none" data-inview width="3744" height="1080"
          poster="assets/video/wan_s01.jpg" src="assets/video/wan_s01.mp4" aria-label="Blockout beside Wan result, gate walk"></video>
   <figcaption><strong>Gate walk, 4 steps.</strong> Followed exactly. Flat walls and a plain doorway in the blockout give flat walls and a plain doorway in the clip, so the set needs more modelling.</figcaption>
 </figure>
 <figure class="media wipe" data-panes="Blockout|Wan 2.2">
-  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
+  <video controls muted loop playsinline preload="none" data-inview width="3744" height="1080"
          poster="assets/video/wan_boxes_s08.jpg" src="assets/video/wan_boxes_s08.mp4" aria-label="Box blockout beside Wan result"></video>
   <figcaption><strong>Box blockout, 20 steps.</strong> The hero is a white box with a ball for a head, exactly as modelled. This is the clearest proof that geometry carries through.</figcaption>
 </figure>
 <figure class="media wipe" data-panes="Blockout|Wan 2.2">
-  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
+  <video controls muted loop playsinline preload="none" data-inview width="3744" height="1080"
          poster="assets/video/wan_nocontrol_s03.jpg" src="assets/video/wan_nocontrol_s03.mp4" aria-label="Blockout beside Wan result generated without a control pass"></video>
   <figcaption><strong>No depth pass, 20 steps.</strong> The best-looking character of the Wan takes, in a static wide shot I did not direct. This is the look to reach with the camera locked.</figcaption>
 </figure>
@@ -161,19 +163,19 @@
 <h3>What the depth pass does</h3>
 <div class="stills">
 <figure class="media">
-  <img src="assets/img/s03_blockout.webp" alt="Grey mannequin with a pink blade, leaning forward" width="640" height="370" loading="lazy">
+  <img src="assets/img/s03_blockout.webp" alt="Grey mannequin with a pink blade, leaning forward" width="1280" height="738" loading="lazy">
   <figcaption>Blockout</figcaption>
 </figure>
 <figure class="media">
-  <img src="assets/img/s03_depth.webp" alt="The same frame as a depth map, near surfaces lighter" width="640" height="370" loading="lazy">
+  <img src="assets/img/s03_depth.webp" alt="The same frame as a depth map, near surfaces lighter" width="1280" height="738" loading="lazy">
   <figcaption>Depth pass, all Wan sees of it</figcaption>
 </figure>
 <figure class="media">
-  <img src="assets/img/s03_wan.webp" alt="Armoured figure in the same pose and framing as the mannequin" width="640" height="370" loading="lazy">
+  <img src="assets/img/s03_wan.webp" alt="Armoured figure in the same pose and framing as the mannequin" width="1280" height="738" loading="lazy">
   <figcaption>With the depth pass</figcaption>
 </figure>
 <figure class="media">
-  <img src="assets/img/s03_wan_nocontrol.webp" alt="The same armoured character standing upright and facing the camera" width="640" height="370" loading="lazy">
+  <img src="assets/img/s03_wan_nocontrol.webp" alt="The same armoured character standing upright and facing the camera" width="1280" height="738" loading="lazy">
   <figcaption>Without it</figcaption>
 </figure>
 </div>
@@ -181,7 +183,7 @@
 <p><strong>Lesson:</strong> depth is obeyed so literally that the result inherits the blockout’s shapes. If I want a flowing cape, the blockout needs a flowing cape.</p>
 <h3>Boxes against mannequins</h3>
 <figure class="media wipe" data-panes="Box blockout|Gemini|Wan 2.2, local">
-  <video controls muted loop playsinline preload="none" data-inview width="2496" height="468"
+  <video controls muted loop playsinline preload="none" data-inview width="4032" height="756"
          poster="assets/video/compare_oldstyle.jpg" src="assets/video/compare_oldstyle.mp4" aria-label="Box-figure blockout, Gemini result and Wan 2.2 result playing together"></video>
   <figcaption><strong>The older box blockout through both models.</strong> Wan gets visibly better when the boxes become mannequins. Gemini looks much the same, because the sheets drive its look.</figcaption>
 </figure>
@@ -200,12 +202,12 @@
 <h2 id="auto">Automatic runs through the harness</h2>
 <p>After that round I made Wan a provider, so the harness does the whole step: depth pass, reference crop, prompt, ComfyUI job, saved clip. Two shots have been through it, both at 4 steps.</p>
 <figure class="media wipe" data-panes="Code render|Depth pass|Reskin: Wan 2.2, local" data-start="2">
-  <video controls muted loop playsinline preload="none" data-inview width="2496" height="480"
+  <video controls muted loop playsinline preload="none" data-inview width="4056" height="780"
          poster="assets/video/auto_d2.jpg" src="assets/video/auto_d2.mp4" aria-label="Code render, depth pass and Wan 2.2 reskin of the same lunge playing together"></video>
   <figcaption><strong>Demo, shot d2.</strong> Code render, depth pass, reskin. There was no reference image, so the look comes from the prompt alone: stone court, pale sky and red cape arrived, the armour did not.</figcaption>
 </figure>
 <figure class="media wipe" data-panes="Blockout|Wan 2.2, through the harness">
-  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
+  <video controls muted loop playsinline preload="none" data-inview width="3744" height="1080"
          poster="assets/video/auto_s02.jpg" src="assets/video/auto_s02.mp4" aria-label="Blockout beside the Wan clip the harness generated, over-the-shoulder reveal"></video>
   <figcaption><strong>Boss duel, shot s02, in 52 seconds.</strong> The hat has the blue veins from its sheet and the camera move is exact. The body is still a mannequin, which makes a modelled robe the next change to the blockout.</figcaption>
 </figure>

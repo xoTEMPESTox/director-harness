@@ -197,6 +197,9 @@ def test_health_says_why_there_is_no_agent(api, monkeypatch):
 
 @pytest.mark.parametrize('origin,allowed', [
     ('http://localhost:5173', True), ('http://127.0.0.1:8000', True), ('https://studio.example', True),
+    ('https://director-harness.priyanshusah.com', True), ('https://director-harness.vercel.app', True),
+    ('https://director-harness.priyanshusah.com.evil.example', False), ('http://director-harness.priyanshusah.com', False),
+    ('https://evil-director-harness.vercel.app', False), ('https://other.priyanshusah.com', False),
     ('https://evil.example', False), ('http://localhost.evil.example', False), ('null', False)])
 def test_origins(api, monkeypatch, origin, allowed):
     monkeypatch.setattr(server, 'EXTRA', ['https://studio.example'])
@@ -209,8 +212,12 @@ def test_private_network_preflight_only_for_allowed_origins(api):
     def ask(origin):
         return api.options('/api/render', headers={'Origin': origin, 'Access-Control-Request-Method': 'POST',
                                                    'Access-Control-Request-Private-Network': 'true'}).headers
-    assert ask('http://localhost:5173')['access-control-allow-private-network'] == 'true'
-    assert 'access-control-allow-origin' not in ask('https://evil.example')
+    for origin in ('http://localhost:5173', 'https://director-harness.priyanshusah.com', 'https://director-harness.vercel.app'):
+        assert ask(origin)['access-control-allow-private-network'] == 'true'
+        assert ask(origin)['access-control-allow-origin'] == origin
+    for origin in ('https://evil.example', 'https://director-harness.priyanshusah.com.evil.example',
+                   'http://director-harness.priyanshusah.com'):
+        assert 'access-control-allow-origin' not in ask(origin)
 
 
 def test_a_foreign_host_name_is_refused(api):

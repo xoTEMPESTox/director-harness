@@ -8,7 +8,9 @@
   <meta property="og:title" content="The Studio | director-harness">
   <meta property="og:description" content="Explore a finished project in the browser, or connect your own machine and run the whole harness from the same page.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:url" content="https://director-harness.priyanshusah.com/studio.html">
+  <meta property="og:image" content="https://director-harness.priyanshusah.com/assets/img/og.jpg">
+  <link rel="canonical" href="https://director-harness.priyanshusah.com/studio.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -119,8 +121,13 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Launch it</h2>
-          <p class="section-desc">You need Docker. The image brings Blender and ffmpeg with it.</p>
+          <p class="section-desc">You need Docker. The image brings Blender and ffmpeg with it, about 1 GB to download, and renders on the CPU.</p>
         </div>
+<div class="code-block">
+  <div class="code-header"><span>terminal</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre tabindex="0"><code>docker run --rm --name director-harness -p 127.0.0.1:8000:8000 -v director-projects:/app/projects -v director-out:/app/out -v director-settings:/app/.studio ghcr.io/xotempestox/director-harness</code></pre>
+</div>
+        <p style="margin: 16px 0">Your projects, renders and settings stay in Docker volumes when the container stops. To build it from the source instead:</p>
 <div class="code-block">
   <div class="code-header"><span>terminal</span><button type="button" class="copy-btn">Copy</button></div>
   <pre tabindex="0"><code>git clone https://github.com/xoTEMPESTox/director-harness.git
@@ -128,7 +135,7 @@ cd director-harness
 docker compose up --build</code></pre>
 </div>
         <p style="margin-top: 16px">Then <a href="studio/">open the Studio</a> here and press Connect, or use the copy the container serves at <a href="http://localhost:8000">http://localhost:8000</a>, which only works while it is running. The page is a React app built with assistant-ui and shadcn/ui.</p>
-        <p style="margin-top: 12px">The backend answers only pages it knows. To use it from this website, put the site’s address in a <code>.env</code> file next to <code>docker-compose.yml</code> before you start it; the Connect dialog shows the exact line. Chrome may ask for permission to reach your local network. Safari does not let an https page call <code>http://localhost</code>, so use the container’s copy there.</p>
+        <p style="margin-top: 12px">The backend already accepts this website, so there is nothing to configure. If you host your own copy of the site, add <code>-e STUDIO_ORIGINS=</code> and its address before the image name, or put it in a <code>.env</code> file next to <code>docker-compose.yml</code>. Chrome may ask for permission to reach your local network. Safari does not let an https page call <code>http://localhost</code>, so use the container’s copy there.</p>
       </div>
     </section>
 

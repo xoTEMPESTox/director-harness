@@ -28,6 +28,7 @@ COPY . .
 COPY --from=studio /studio/dist studio/dist
 
 # EEVEE also works here, through Mesa's software OpenGL (libgl1-mesa-dri), but takes about five times as long as Cycles.
-ENV RENDER_ENGINE=CYCLES PYTHONUNBUFFERED=1
+# COMFY_URL: inside a container, localhost is the container itself; this name is the machine it runs on.
+ENV RENDER_ENGINE=CYCLES PYTHONUNBUFFERED=1 COMFY_URL=http://host.docker.internal:8188
 EXPOSE 8000
 CMD ["python", "run.py", "serve", "--host", "0.0.0.0", "--jobs", "4"]

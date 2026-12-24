@@ -33,7 +33,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
-import { isLocalPage, type Provider, type ProviderField } from "@/lib/api"
+import { isLocalPage, isOfficialPage, type Provider, type ProviderField } from "@/lib/api"
 import {
   queries,
   useAction,
@@ -175,9 +175,9 @@ function SettingsBody() {
         )}
       </FieldSet>
       <p className="text-xs text-pretty text-muted-foreground">
-        The backend accepts requests only from pages on localhost and the origins listed in{" "}
-        <code>STUDIO_ORIGINS</code>.
-        {!isLocalPage && (
+        The backend accepts requests only from pages on localhost, the project's own site and the
+        origins listed in <code>STUDIO_ORIGINS</code>.
+        {!isLocalPage && !isOfficialPage && (
           <>
             {" "}
             For this page: <code className="wrap-anywhere">STUDIO_ORIGINS={location.origin}</code>

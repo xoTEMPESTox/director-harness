@@ -96,13 +96,30 @@ without my yes.
 ### Docker
 
 ```bash
+docker run --rm --name director-harness -p 127.0.0.1:8000:8000 -v director-projects:/app/projects -v director-out:/app/out -v director-settings:/app/.studio ghcr.io/xotempestox/director-harness
+```
+
+Open <http://localhost:8000>. The image is about 1 GB to download and brings Blender, ffmpeg and the web app (Intel/AMD; Blender has no
+Linux build for ARM). It renders on the CPU with Cycles: the ten-second demo took 80 seconds on my 32-thread machine, so expect minutes on
+a laptop. No keys are needed to render the demo and build handoff packages.
+
+- **Your work** is in three Docker volumes and survives the container: `director-projects` (starts with the bundled projects),
+  `director-out` (renders, uploads, clips) and `director-settings` (settings and keys saved in the Studio).
+  `docker cp director-harness:/app/out .` copies the renders out while it runs.
+- **Keys and ComfyUI** go in the Studio's settings, or before the image name as `-e ANTHROPIC_API_KEY=...`, `-e FAL_KEY=...` and
+  `-e COMFY_URL=...`. ComfyUI on the same machine is found by default; on Linux also add `--add-host host.docker.internal:host-gateway`.
+- **To update**, run `docker pull ghcr.io/xotempestox/director-harness` and start it again. The projects volume keeps its own copies.
+
+To build it yourself, with `projects/` and `out/` as plain folders you can edit:
+
+```bash
 git clone https://github.com/xoTEMPESTox/director-harness.git
 cd director-harness
 docker compose up --build
 ```
 
-Open <http://localhost:8000>. The image brings Blender, ffmpeg and the web app. It renders on the CPU, and the first build downloads
-Blender, so give it a while. No keys are needed to render the demo and build handoff packages.
+The Studio at <https://director-harness.priyanshusah.com/studio/> can connect to this backend too, with nothing to configure. If you
+host your own copy of the page, pass its address as `-e STUDIO_ORIGINS=...`, or put it in `.env` in a clone.
 
 ### Local render
 

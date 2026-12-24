@@ -1,7 +1,7 @@
 """The local studio API, and the built web app (studio/dist) when it exists. Started by `python run.py serve`.
 
 Renders and generations run one at a time on a worker thread. The API can drive an agent and spend money, so only
-local pages and the origins in STUDIO_ORIGINS may use it.
+local pages, the project's own site and the origins in STUDIO_ORIGINS may use it.
 """
 import functools
 import os
@@ -27,6 +27,8 @@ from harness.pipeline import Problem
 from harness.providers import PROVIDERS, STAGES
 
 LOCAL = r'https?://(localhost|127\.0\.0\.1)(:\d+)?'
+# The project's own site, trusted so that its Studio works with no setup. Exact matches; the same list is in studio/src/lib/api.ts.
+OFFICIAL = ['https://director-harness.priyanshusah.com', 'https://director-harness.vercel.app']
 EXTRA = [o.strip().rstrip('/') for o in os.environ.get('STUDIO_ORIGINS', '').split(',') if o.strip()]
 DIST = pipeline.ROOT / 'studio' / 'dist'
 RENDER_JOBS = 4                                               # Blender processes at once, set by serve()
@@ -41,14 +43,15 @@ async def only_known_origins(request, call_next):
     origin, host = request.headers.get('origin'), request.headers.get('host', '')
     if not re.fullmatch(LOCAL, 'http://' + host) and host not in [urlsplit(o).netloc for o in EXTRA]:
         return JSONResponse({'detail': f'Host {host} is not allowed. Add its origin to STUDIO_ORIGINS.'}, 403)
-    if request.method not in ('GET', 'HEAD', 'OPTIONS') and origin and not re.fullmatch(LOCAL, origin) and origin not in EXTRA:
+    if (request.method not in ('GET', 'HEAD', 'OPTIONS') and origin and not re.fullmatch(LOCAL, origin)
+            and origin not in OFFICIAL + EXTRA):
         return JSONResponse({'detail': f'Origin {origin} is not allowed. Add it to STUDIO_ORIGINS.'}, 403)
     return await call_next(request)
 
 
 # Added last, so it is outermost and answers preflights, including Chrome's for a public page calling localhost.
-app.add_middleware(CORSMiddleware, allow_origins=EXTRA, allow_origin_regex=LOCAL, allow_methods=['*'], allow_headers=['*'],
-                   allow_private_network=True)
+app.add_middleware(CORSMiddleware, allow_origins=OFFICIAL + EXTRA, allow_origin_regex=LOCAL, allow_methods=['*'],
+                   allow_headers=['*'], allow_private_network=True)
 
 
 @app.exception_handler(Problem)
