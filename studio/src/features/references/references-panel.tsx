@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils"
 
 export function ReferencesPanel() {
   return (
-    <ScrollArea className="h-full">
+    <ScrollArea className="h-full [&>[data-slot=scroll-area-viewport]>div]:block!">
       <div className="flex flex-col gap-7 p-4 pb-8">
         {ASSET_KINDS.map((kind) => (
           <KindSection key={kind.kind} kind={kind} />

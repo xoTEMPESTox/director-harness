@@ -132,9 +132,17 @@ export function ThemeProvider({
       setThemeState(defaultTheme)
     }
 
+    // Back to a page the browser kept in memory: another page may have changed the theme meanwhile.
+    const handlePageShow = () => {
+      const stored = localStorage.getItem(storageKey)
+      setThemeState(isTheme(stored) ? stored : defaultTheme)
+    }
+
     window.addEventListener("storage", handleStorageChange)
+    window.addEventListener("pageshow", handlePageShow)
 
     return () => {
+      window.removeEventListener("pageshow", handlePageShow)
       window.removeEventListener("storage", handleStorageChange)
     }
   }, [defaultTheme, storageKey])

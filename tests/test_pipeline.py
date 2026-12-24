@@ -51,6 +51,18 @@ def test_a_shot_with_an_awkward_title_is_encoded(tmp_path):
     assert pipeline.frame_count(tmp_path / 'shots' / 'd1.mp4') == 3
 
 
+def test_a_render_into_another_folder_leaves_the_project_output_alone(repo, tmp_path, monkeypatch):
+    runs, cuts = [], []
+    (tmp_path / 'hd').mkdir()                                 # Blender makes it when it saves the .blend
+    monkeypatch.setattr(pipeline, 'blender', lambda log, *args: runs.append((log, args)))
+    monkeypatch.setattr(pipeline, 'ffmpeg', lambda *args, **kw: cuts.append(args))
+    pipeline.animatic('demo', ['d1'], (1920, 1080), 1, out=tmp_path / 'hd')
+    log, args = runs[0]
+    assert log.parent == tmp_path / 'hd' / 'log' and args[-3:] == (tmp_path / 'hd', 1920, 1080)
+    assert all(tmp_path / 'hd' in cut[-1].parents for cut in cuts)
+    assert not (pipeline.OUT / 'demo').exists()
+
+
 @pytest.mark.parametrize('model', handoff.MODELS)
 @pytest.mark.parametrize('sid', SHOTS)
 def test_prompts_keep_the_lessons_of_the_trials(sid, model, attached):

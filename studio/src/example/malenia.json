@@ -1,0 +1,560 @@
+{
+  "state": {
+    "id": "malenia",
+    "title": "Blade of the hollow tree",
+    "brief": "# Brief\n\nA sci-fi retelling of a boss duel, about one minute long.\n\nThe hero walks through a fog gate and finds the boss waiting under a hollow tree. She parries the opening attack and wins the first exchange. The boss rises again with butterfly wings and answers with a great bloom of light, which the hero breaks from the air.\n\n## Director notes\n\n- The boss keeps her sword **lowered** until she is attacked.\n- The opening leap is a low, fast lunge with almost no height.\n- Three moons, not two. The third breaks the bloom.\n- At the end the roof is open, and the great tree is seen for the first time.\n\n*The reference video was game footage, so it is not part of this example.*\n",
+    "locked": true,
+    "shots": [
+      {
+        "id": "s01",
+        "title": "fog gate",
+        "seconds": 4,
+        "blockout": "example/shots/s01.mp4",
+        "clips": [
+          {
+            "id": "s01_gemini",
+            "model": "Gemini",
+            "url": "example/clips/s01_gemini.mp4",
+            "verdict": "bad",
+            "note": "The look matches the sheets. She walks into the gate; the blockout has her walking toward us.",
+            "created": "2026-12-23T21:59:00+05:30"
+          },
+          {
+            "id": "s01_wan_4step",
+            "model": "Wan 2.2, 4 steps",
+            "url": "example/clips/s01_wan_4step.mp4",
+            "verdict": "bad",
+            "note": "Follows the camera exactly, but reads as a textured blockout: flat walls, plain doorway.",
+            "created": "2026-12-23T22:11:00+05:30"
+          }
+        ]
+      },
+      {
+        "id": "s02",
+        "title": "reveal",
+        "seconds": 4,
+        "blockout": "example/shots/s02.mp4",
+        "clips": [
+          {
+            "id": "s02_gemini",
+            "model": "Gemini",
+            "url": "example/clips/s02_gemini.mp4",
+            "verdict": "pending",
+            "note": "Close to the staging, and the look holds. From a 10 s take I rejected as a whole.",
+            "created": "2026-12-23T21:59:00+05:30"
+          },
+          {
+            "id": "s02_wan_comfyui",
+            "model": "Wan 2.2, run by the harness",
+            "url": "example/clips/s02_wan_comfyui.mp4",
+            "verdict": "pending",
+            "note": "Sent to ComfyUI by the harness, no manual step. Camera followed, the cavern is missing.",
+            "created": "2026-12-24T03:44:56+05:30"
+          },
+          {
+            "id": "s02_wan_4step",
+            "model": "Wan 2.2, 4 steps",
+            "url": "example/clips/s02_wan_4step.mp4",
+            "verdict": "bad",
+            "note": "Camera followed. Flat cone hat, empty grey hall, tiny boss.",
+            "created": "2026-12-23T22:11:00+05:30"
+          }
+        ]
+      },
+      {
+        "id": "s03",
+        "title": "her line",
+        "seconds": 5,
+        "blockout": "example/shots/s03.mp4",
+        "clips": [
+          {
+            "id": "s03_gemini",
+            "model": "Gemini",
+            "url": "example/clips/s03_gemini.mp4",
+            "verdict": "pending",
+            "note": "The design holds. Half as long as the blockout, from the same rejected 10 s take.",
+            "created": "2026-12-23T21:59:00+05:30"
+          },
+          {
+            "id": "s03_wan_no_control",
+            "model": "Wan 2.2, no control clip",
+            "url": "example/clips/s03_wan_no_control.mp4",
+            "verdict": "pending",
+            "note": "Best character so far, but it ignores the camera.",
+            "created": "2026-12-23T22:29:00+05:30"
+          },
+          {
+            "id": "s03_wan_20step",
+            "model": "Wan 2.2, 20 steps",
+            "url": "example/clips/s03_wan_20step.mp4",
+            "verdict": "pending",
+            "note": "Only slightly better than 4 steps.",
+            "created": "2026-12-23T22:19:00+05:30"
+          },
+          {
+            "id": "s03_wan_4step",
+            "model": "Wan 2.2, 4 steps",
+            "url": "example/clips/s03_wan_4step.mp4",
+            "verdict": "bad",
+            "note": "Camera and pose followed almost exactly. The cape is a rigid slab copied from the blockout.",
+            "created": "2026-12-23T22:09:00+05:30"
+          }
+        ]
+      },
+      {
+        "id": "f1",
+        "title": "foot to lunge",
+        "seconds": 3,
+        "blockout": "example/shots/f1.mp4",
+        "clips": []
+      },
+      {
+        "id": "f2",
+        "title": "backflip to draw",
+        "seconds": 2.25,
+        "blockout": "example/shots/f2.mp4",
+        "clips": []
+      },
+      {
+        "id": "f3",
+        "title": "dash parry riposte",
+        "seconds": 5.75,
+        "blockout": "example/shots/f3.mp4",
+        "clips": []
+      },
+      {
+        "id": "p1",
+        "title": "rise",
+        "seconds": 3.75,
+        "blockout": "example/shots/p1.mp4",
+        "clips": []
+      },
+      {
+        "id": "p2",
+        "title": "waterfowl and teleport",
+        "seconds": 4.75,
+        "blockout": "example/shots/p2.mp4",
+        "clips": []
+      },
+      {
+        "id": "p3",
+        "title": "bloom",
+        "seconds": 3.5,
+        "blockout": "example/shots/p3.mp4",
+        "clips": []
+      },
+      {
+        "id": "p4",
+        "title": "three moons",
+        "seconds": 6.5,
+        "blockout": "example/shots/p4.mp4",
+        "clips": []
+      },
+      {
+        "id": "e1",
+        "title": "her fall",
+        "seconds": 4,
+        "blockout": "example/shots/e1.mp4",
+        "clips": []
+      },
+      {
+        "id": "e2",
+        "title": "grace",
+        "seconds": 5,
+        "blockout": "example/shots/e2.mp4",
+        "clips": []
+      },
+      {
+        "id": "e3",
+        "title": "the tree",
+        "seconds": 6,
+        "blockout": "example/shots/e3.mp4",
+        "clips": []
+      }
+    ],
+    "animatic": "video/blockout_current.mp4",
+    "sheet": "img/contact_sheet.webp"
+  },
+  "assets": {
+    "characters": [
+      {
+        "id": "hero",
+        "name": "The hero",
+        "description": "White witch hat and robe with glowing blue veins, a fur mantle, a longsword and a staff",
+        "images": [
+          {
+            "name": "hero_front.webp",
+            "url": "example/refs/hero_front.webp"
+          },
+          {
+            "name": "hero_back.webp",
+            "url": "example/refs/hero_back.webp"
+          }
+        ]
+      },
+      {
+        "id": "boss",
+        "name": "The boss",
+        "description": "Dark metal sci-fi armour with purple seams, a winged helmet, a mechanical arm and a long katana",
+        "images": [
+          {
+            "name": "boss_front.webp",
+            "url": "example/refs/boss_front.webp"
+          },
+          {
+            "name": "boss_back.webp",
+            "url": "example/refs/boss_back.webp"
+          }
+        ]
+      },
+      {
+        "id": "boss_winged",
+        "name": "The winged boss",
+        "description": "Her second phase: long red hair and butterfly wings of black metal and glowing petals",
+        "images": [
+          {
+            "name": "boss_winged.webp",
+            "url": "example/refs/boss_winged.webp"
+          }
+        ]
+      }
+    ],
+    "environments": [
+      {
+        "id": "arena",
+        "name": "Hollow tree cavern",
+        "description": "Underground, twisted roots with purple veins, one narrow shaft of sunlight",
+        "images": [
+          {
+            "name": "arena.webp",
+            "url": "img/arena.webp"
+          }
+        ]
+      }
+    ],
+    "reference_videos": []
+  },
+  "handoffs": {
+    "s01": {
+      "prompt": "Cinematic shot, starts at heel height behind her and rises past her shoulder into the fog. The hero walks slowly down a stone tunnel into a doorway of glowing golden fog. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/s01.mp4"
+        },
+        {
+          "name": "2_image1_hero.webp",
+          "url": "example/refs/hero_back.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/s01.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "s02": {
+      "prompt": "Cinematic shot, cranes up and round her left shoulder, then pushes in toward the far figure. The hero walks out of the fog and finds the boss waiting far across the cavern, standing still in the shaft of sunlight. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The boss is a tall knight in dark metal sci-fi armour with thin purple light seams, a winged helmet with a closed visor, long pink hair, a purple cape, a mechanical right arm, and a long katana with a glowing purple edge. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/s02.mp4"
+        },
+        {
+          "name": "2_image1_hero.webp",
+          "url": "example/refs/hero_back.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/s02.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "s03": {
+      "prompt": "Cinematic shot, low, arcing round her while pushing in. The boss stands still with her blade held low, then slowly lifts her head to look at the camera. The boss is a tall knight in dark metal sci-fi armour with thin purple light seams, a winged helmet with a closed visor, long pink hair, a purple cape, a mechanical right arm, and a long katana with a glowing purple edge. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/s03.mp4"
+        },
+        {
+          "name": "2_image1_boss.webp",
+          "url": "example/refs/boss_front.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/s03.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "f1": {
+      "prompt": "Cinematic shot, starts at ground level beside the hero's rear foot, then lifts and travels with her, swinging out to profile. The hero digs her foot in and drives a low, fast lunge into an overhead slash, and the boss spins aside. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The boss is a tall knight in dark metal sci-fi armour with thin purple light seams, a winged helmet with a closed visor, long pink hair, a purple cape, a mechanical right arm, and a long katana with a glowing purple edge. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/f1.mp4"
+        },
+        {
+          "name": "2_image1_hero.webp",
+          "url": "example/refs/hero_back.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/f1.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "f2": {
+      "prompt": "Cinematic shot, low, leading the boss backward, then arcing round and tightening as she lands. The boss backflips away, lands, and draws her blade over her shoulder into line. The boss is a tall knight in dark metal sci-fi armour with thin purple light seams, a winged helmet with a closed visor, long pink hair, a purple cape, a mechanical right arm, and a long katana with a glowing purple edge. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/f2.mp4"
+        },
+        {
+          "name": "2_image1_boss.webp",
+          "url": "example/refs/boss_front.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/f2.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "f3": {
+      "prompt": "Cinematic shot, rushes in behind the boss, swings wide of the hero's shoulder, then orbits up to look down. The boss dashes in with a cut, the hero parries in a burst of golden sparks and answers with a stab, and the boss sinks to her knees. The boss is a tall knight in dark metal sci-fi armour with thin purple light seams, a winged helmet with a closed visor, long pink hair, a purple cape, a mechanical right arm, and a long katana with a glowing purple edge. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/f3.mp4"
+        },
+        {
+          "name": "2_image1_boss.webp",
+          "url": "example/refs/boss_back.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/f3.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "p1": {
+      "prompt": "Cinematic shot, drops and pulls back in an arc, tilting up. The boss rises off her knees into the air as great wings unfold from her back, and the burst of light pushes the hero back. The winged boss is a tall woman with long red hair in pale and dark metal sci-fi armour, a mechanical right arm, a long katana with a glowing purple edge, and huge butterfly wings of black metal and glowing purple petals. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/p1.mp4"
+        },
+        {
+          "name": "2_image1_boss_winged.webp",
+          "url": "example/refs/boss_winged.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/p1.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "p2": {
+      "prompt": "Cinematic shot, wide handheld orbit, then a whip-pan to the hero. The boss tears through the air in spinning slashes, the hero vanishes in a blue flash, reappears further off and rolls under the last dash. The winged boss is a tall woman with long red hair in pale and dark metal sci-fi armour, a mechanical right arm, a long katana with a glowing purple edge, and huge butterfly wings of black metal and glowing purple petals. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/p2.mp4"
+        },
+        {
+          "name": "2_image1_boss_winged.webp",
+          "url": "example/refs/boss_winged.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/p2.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "p3": {
+      "prompt": "Cinematic shot, low behind the hero, tilting up after the boss, then driven back by the blast. The boss climbs high, dives head first into the ground, and a vast pink bloom of light erupts. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The winged boss is a tall woman with long red hair in pale and dark metal sci-fi armour, a mechanical right arm, a long katana with a glowing purple edge, and huge butterfly wings of black metal and glowing purple petals. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/p3.mp4"
+        },
+        {
+          "name": "2_image1_hero.webp",
+          "url": "example/refs/hero_back.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/p3.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "p4": {
+      "prompt": "Cinematic shot, rises with her, orbiting from low in front to high behind. The hero hovers with her staff raised and throws three glowing moons down into the pink bloom, and the third one breaks it. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/p4.mp4"
+        },
+        {
+          "name": "2_image1_hero.webp",
+          "url": "example/refs/hero_front.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/p4.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "e1": {
+      "prompt": "Cinematic shot, drifts across and lifts with the rising light. The boss topples forward from her knees and comes apart into drifting pink motes of light. The winged boss is a tall woman with long red hair in pale and dark metal sci-fi armour, a mechanical right arm, a long katana with a glowing purple edge, and huge butterfly wings of black metal and glowing purple petals. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/e1.mp4"
+        },
+        {
+          "name": "2_image1_boss_winged.webp",
+          "url": "example/refs/boss_winged.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/e1.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "e2": {
+      "prompt": "Cinematic shot, tracks beside the hero and settles as she sits. A small golden flame kindles on the ground, and the hero walks to it and sits down on a stone beside it. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/e2.mp4"
+        },
+        {
+          "name": "2_image1_hero.webp",
+          "url": "example/refs/hero_front.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/e2.mp4"
+        }
+      ],
+      "zip": null
+    },
+    "e3": {
+      "prompt": "Cinematic shot, a slow pull back and up from her, the aim rising through the broken roof. The hero rests by the golden flame, and far beyond the broken roof a colossal glowing golden tree comes into view. The hero is a woman in a huge white pointed witch hat, a white robe with faint glowing blue veins and a fur mantle, holding a steel longsword in her right hand and a wooden staff with a blue crystal in her left hand. The setting is a dark underground cavern under a giant hollow tree, twisted roots with faint glowing purple veins, pale flowers on the ground, one narrow shaft of sunlight from above, purple haze. Cape, hair and fur move in a light draught. Photorealistic, cinematic dark fantasy with subtle sci-fi, film grain, shallow depth of field.",
+      "files": [
+        {
+          "name": "1_control_depth.mp4",
+          "url": "example/depth/e3.mp4"
+        },
+        {
+          "name": "2_image1_hero.webp",
+          "url": "example/refs/hero_front.webp"
+        },
+        {
+          "name": "blockout_for_comparison.mp4",
+          "url": "example/shots/e3.mp4"
+        }
+      ],
+      "zip": null
+    }
+  },
+  "chat": [
+    {
+      "role": "user",
+      "text": "Her leap in @shot:f1 is too high. Make it a low, fast lunge.",
+      "tools": [],
+      "created": "2026-12-23T18:02:00+05:30"
+    },
+    {
+      "role": "assistant",
+      "text": "She now stays low through the whole lunge. The camera starts **12 cm off the floor**, so her foot digging in still reads.",
+      "tools": [
+        {
+          "name": "Read",
+          "summary": "projects/malenia/shots.py"
+        },
+        {
+          "name": "Edit",
+          "summary": "projects/malenia/shots.py"
+        },
+        {
+          "name": "Bash",
+          "summary": "python run.py animatic --project malenia --shots f1"
+        }
+      ],
+      "created": "2026-12-23T18:04:00+05:30"
+    }
+  ],
+  "settings": {
+    "video_provider": "comfyui",
+    "providers": [
+      {
+        "id": "manual",
+        "label": "Manual handoff",
+        "kind": "manual",
+        "model": null,
+        "configured": true,
+        "fields": []
+      },
+      {
+        "id": "comfyui",
+        "label": "ComfyUI, Wan 2.2 Fun Control",
+        "kind": "local",
+        "model": "wan",
+        "configured": true,
+        "fields": [
+          {
+            "key": "COMFY_URL",
+            "label": "ComfyUI address",
+            "secret": false,
+            "value": "http://127.0.0.1:8188",
+            "set": true,
+            "source": null
+          }
+        ]
+      },
+      {
+        "id": "fal",
+        "label": "fal.ai, Seedance 2.6 (paid)",
+        "kind": "api",
+        "model": "seedance",
+        "configured": false,
+        "fields": [
+          {
+            "key": "FAL_KEY",
+            "label": "fal.ai API key",
+            "secret": true,
+            "value": null,
+            "set": false,
+            "source": null
+          }
+        ]
+      }
+    ],
+    "agent": {
+      "configured": false,
+      "fields": [
+        {
+          "key": "ANTHROPIC_API_KEY",
+          "label": "Anthropic API key",
+          "secret": true,
+          "value": null,
+          "set": false,
+          "source": null
+        }
+      ]
+    }
+  }
+}

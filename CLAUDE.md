@@ -1,7 +1,8 @@
-# blockout-harness
+# director-harness
 
-A reference video becomes a grey Blender blockout written in Python, the blockout is handed to video models to reskin, and
-every trial is logged. The point of the repo is the agent harness around that: roles, skills, enforced limits, review by eye.
+An end-to-end, agent-run video-to-video harness. A reference video becomes a shot list, then a scene written in Python and rendered in
+Blender, then a clip reskinned by a video model, compared with its blockout and logged for the next pass. Simple scenes can stop at the code
+render. The point of the repo is the agent harness around that: roles, skills, enforced limits, review by eye.
 
 ## Who does what
 

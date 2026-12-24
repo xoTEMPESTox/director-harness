@@ -1,31 +1,64 @@
-<!-- TODO: the project name (blockout-harness) and the GitHub address (xoTEMPESTox/REPO_NAME) are placeholders, as in docs/. -->
+# director-harness
 
-# blockout-harness
+**An end-to-end, agent-run video-to-video harness.** Reference video and director's notes in, reskinned video out. Agents break the
+reference into shots, write the scene as Python and render it in Blender, and a video model reskins it. Each result is compared with its
+blockout and logged, and the lesson feeds the next pass.
 
-An agent harness for directing video models. A coding agent turns a reference video and my notes into a **blockout**: a grey 3D
-rehearsal of the scene, written as Python and rendered in Blender. The approved blockout then goes to a video model, which
-is asked to keep the camera and the staging and paint over the rest. Every attempt is logged, failures included.
+![Grey blockout on the left, the same shot reskinned as a finished scene on the right](docs/assets/img/cycle.webp)
 
-![The same ten seconds three ways: grey blockout, Gemini result, Wan 2.2 result](docs/assets/img/compare_mannequin.gif)
+*Left: the scene as code. Right: the reskin. The blockout set the reveal and who stands where, my look sheets set the costumes and the
+cavern. I ran this Gemini clip by hand from a handoff package.*
 
-*Left: my blockout. Middle: Gemini gets the costumes right and shoots its own scene. Right: local Wan 2.2 keeps my camera and
-copies the mannequin's shapes. Neither is good enough yet, and the [trial log](projects/malenia/TRIALS.md) says so in plain words.*
+## Two outputs
 
-Video is the worked example. What I am working on is the harness: which agent does which job, what it is allowed to touch, and
-what it has to show before the next step starts.
+| | Code video | Blockout and reskin |
+|---|---|---|
+| For | Simple scenes | Full scenes |
+| The final video is | The Blender render itself | The clip a video model paints over the render |
+| Example | [`demo`](projects/demo): ten seconds, four shots, no asset files | [`malenia`](projects/malenia): a fan-made boss duel, 13 shots, about a minute |
+
+![The demo duel, rendered entirely from code](docs/assets/img/demo.webp)
+
+*The `demo` project. Every frame comes from Python, and one command renders it.*
 
 ## How it works
 
-1. **Break down** the reference into a shot list, from extracted frames.
-2. **Block out** the shots in Python against a small Blender DSL ([harness/kit.py](harness/kit.py)). Render, look at a contact sheet,
-   take notes, repeat. This loop costs nothing.
+1. **Break down** the reference into a timed shot list, from extracted frames.
+2. **Block out** the shots in Python against a small Blender DSL ([harness/kit.py](harness/kit.py)). Render, look at a contact sheet, take
+   notes, repeat. This loop costs nothing, and a simple scene is finished here.
 3. **Lock** the blockout once I approve it.
-4. **Hand off** a package to a video model: the clip or a depth pass, one reference image per job, and a generated prompt.
-5. **Compare** the result with the blockout and **log** the run with my verdict.
+4. **Reskin** it with a video model. The harness renders a depth pass or a clean clip, picks the reference images, writes the prompt, runs the
+   model and saves the clip.
+5. **Compare** the clip with its blockout and **log** the run. The next pass starts from what it taught.
 
-![Contact sheet of nine blockout frames, each labelled with its shot](docs/assets/img/contact_sheet.webp)
+![Code render, depth pass and the Wan 2.2 reskin of the same lunge](docs/assets/img/auto_d2.webp)
 
-## The harness
+*Step 4 with no manual work: code render, depth pass, and the clip Wan 2.2 returned through local ComfyUI. No reference image was used here.*
+
+### Reskin routes
+
+| Route | How it runs | Cost | Status |
+|---|---|---|---|
+| ComfyUI, Wan 2.2 Fun Control 14B | Automatic, on your GPU | Free | **Run end to end** through the harness API. Shot s02 of the duel took 52 seconds on my machine |
+| fal.ai, Seedance 2.6 | Automatic, hosted | Paid per clip | Wired in, **not yet run live**. Written from its docs; the request format is tested |
+| Web tools such as Gemini or Dreamina | By hand, from a generated package | Whatever the tool costs | The Gemini clips were made by hand from an early version of this package. Dreamina has not been run |
+
+## What the runs taught me
+
+![The same opening three ways: blockout, Gemini, Wan 2.2](docs/assets/img/compare_mannequin.gif)
+
+*Blockout, Gemini, Wan 2.2. Gemini was given the first eight seconds, so its last two are its own.*
+
+- **Reference images control the look.** Gemini kept both character designs close to their sheets, and followed my camera only loosely.
+- **A depth pass locks the camera.** Wan followed the camera path and the poses almost exactly from depth alone.
+- **Blockout detail sets the ceiling.** With depth control the model copies geometry: boxes came out as boxes, mannequins came out better.
+- **Next:** Seedance takes a reference video and reference images together, so it can be tested on both halves in one clip.
+
+Clips, settings and lessons are on the [trials page](docs/trials.html). The unedited log is [projects/malenia/TRIALS.md](projects/malenia/TRIALS.md).
+
+## The agent harness
+
+The engineering is here: which agent does which job, what it may touch, and what it has to show before the next step starts.
 
 **Roles.** The lead session plans, writes briefs and reviews. It does not write Blender code. Three subagents in
 [.claude/agents](.claude/agents) do the rest:
@@ -47,15 +80,24 @@ runs only single `python run.py ...` commands. While the blockout is locked it c
 change the lock. This is a guard on tools, not a sandbox: `shots.py` is code the agent writes, and Blender runs it. In your own
 Claude Code session the same rules are instructions in [CLAUDE.md](CLAUDE.md), not enforcement.
 
-**Trial log.** Inputs, settings, output, my verdict in my words, one takeaway. Example: [projects/malenia/TRIALS.md](projects/malenia/TRIALS.md).
+**Independent review.** Before anything is paid for, the prompt reviewer reads the package cold and checks it against the provider's docs.
+
+**Trial log.** Inputs, settings, output, my verdict, one takeaway. Agents read it before they propose another run.
+
+**Cost discipline.** Whatever can be settled in free renders is settled there. Model tests use short slices, and nothing paid starts
+without my yes.
+
+![Contact sheet of nine blockout frames, each labelled with its shot](docs/assets/img/contact_sheet.webp)
+
+*The contact sheet an agent has to open before it may report a shot as done.*
 
 ## Quickstart
 
 ### Docker
 
 ```bash
-git clone https://github.com/xoTEMPESTox/REPO_NAME.git
-cd REPO_NAME
+git clone https://github.com/xoTEMPESTox/director-harness.git
+cd director-harness
 docker compose up --build
 ```
 
@@ -92,7 +134,8 @@ and faster."*
 
 ## The Studio
 
-A local web workspace over the same harness: references on the left, blockout, lock and clips in the middle, the agent on the right.
+A web workspace over the same harness: references on the left, blockout, lock and clips in the middle, the agent on the right. It can be
+explored in the browser with a saved example, and becomes fully operational when it connects to a backend on your machine.
 Built with React, [assistant-ui](https://github.com/assistant-ui/assistant-ui) and [shadcn/ui](https://ui.shadcn.com/). More in
 [studio/README.md](studio/README.md).
 
@@ -102,15 +145,10 @@ Built with React, [assistant-ui](https://github.com/assistant-ui/assistant-ui) a
 
 The chat agent uses the Claude Agent SDK and needs an Anthropic API key, which is billed per use. Everything else works without one.
 
-### Where clips come from
+### Choosing a reskin route
 
-| Provider | Cost | Status |
-|---|---|---|
-| Manual handoff | Whatever tool you use | Works. You download the package, run it anywhere, and add the result as a clip |
-| Local ComfyUI, Wan 2.2 Fun Control 14B | Free, needs a GPU and the model files | Tested on my machine |
-| fal.ai, Seedance 2.6 | Paid per clip | **Never run against the live API.** Written from its docs; only the request format is tested |
-
-Choose one in the settings. Keys entered there are stored in plain text in `.studio/settings.json` on your machine, which is git-ignored.
+The Studio offers the three [routes above](#reskin-routes). Pick one in the settings. Keys entered there are stored
+in plain text in `.studio/settings.json` on your machine, which is git-ignored.
 You can set them as environment variables instead: see [.env.example](.env.example).
 
 With Docker, start ComfyUI with `--listen 0.0.0.0` so that the container can reach it.
@@ -131,15 +169,14 @@ repo either, so handoffs for this project describe the characters in words until
 
 ## Status and limits
 
-- **No model has kept both the camera and the look.** Gemini video followed the look sheets but not the blockout camera. Local Wan 2.2 Fun
-  Control with a depth pass followed the camera but copied the blockout's geometry literally. My verdicts were "generated slop" and "this is
-  literal trash, what am I even seeing".
-- **Seedance has not been run.** It is the next test.
+- **The reskins are test takes, not finished footage.** No single model has kept both the look and the camera yet. That is what the next
+  runs are for.
+- **Seedance has not been run live.** It is the next test.
 - **The chat agent has never run against a real Claude model.** Against a mock API, the lock, blocked tools and resuming a conversation
   worked.
 - **A hosted Studio page calling a backend on your machine** is supported in code and untested in a real browser. Use
   `http://localhost:8000`.
-- The prompt rules come from failed runs and reviews. I have not tested them one at a time.
+- The prompt rules come from these runs and from reviews. I have not tested them one at a time.
 - Audio is planned and not built.
 
 ## Tests
@@ -173,7 +210,7 @@ endorsed by its developer or publisher.
 - [Blender](https://www.blender.org/) and [ffmpeg](https://ffmpeg.org/) do the rendering and cutting.
 - [Mixamo](https://www.mixamo.com/) supplies the mannequin and motion clips in `malenia`. They are not redistributed here.
 - [video-to-blender](https://github.com/gokayfem/video-to-blender) by gokayfem (MIT) is the optional node library for flowers and leaves.
-- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) and [Wan 2.2](https://github.com/Wan-Video/Wan2.2) are the local video path.
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) and [Wan 2.2](https://github.com/Wan-Video/Wan2.2) are the local reskin.
 - Some images and clips in `docs/` were generated with Google Gemini and carry its watermark.
 
 The code is under the [MIT License](LICENSE). The licence does not cover the pictures and videos in `docs/assets`.

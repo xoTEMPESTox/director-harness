@@ -1,0 +1,55 @@
+/* Generated from docs/assets/style.css by scripts/site-tokens.mjs. Don't edit. */
+:root {
+  --site-bg: #f4f4f7;
+  --site-surface: #ffffff;
+  --site-sunken: #e9e9ee;
+  --site-line: #dadae2;
+  --site-line-strong: #a3a3b3;
+  --site-text: #14141b;
+  --site-text-2: #474756;
+  --site-text-3: #626272;
+  --site-clay: #6d6d7a;
+  --site-blue: #0a5fb8;
+  --site-blue-soft: #e2eefb;
+  --site-violet: #5b3fd0;
+  --site-pink: #a9126b;
+  --site-pink-soft: #fbe4f1;
+  --site-ok: #1a7040;
+  --site-warn: #944a06;
+  --site-nav-bg: rgba(244, 244, 247, 0.86);
+  --site-shadow: 0 1px 2px rgba(20, 20, 40, 0.05), 0 18px 40px -24px rgba(20, 20, 40, 0.28);
+  --site-code-bg: #0f0f16;
+  --site-code-head: #181822;
+  --site-code-text: #e6e6ee;
+  --site-code-dim: #a0a0b2;
+  --site-grad: linear-gradient(100deg, var(--site-blue), var(--site-violet) 52%, var(--site-pink));
+  --site-radius: 10px;
+  --site-radius-lg: 16px;
+  --site-nav-h: 60px;
+  --site-page: 1240px;
+  --site-font-display: 'Archivo 112', 'Archivo', 'Inter', system-ui, sans-serif;
+  --site-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --site-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --site-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.dark {
+  --site-bg: #08080c;
+  --site-surface: #111118;
+  --site-sunken: #0c0c12;
+  --site-line: #262633;
+  --site-line-strong: #505066;
+  --site-text: #f3f3f7;
+  --site-text-2: #b9b9c8;
+  --site-text-3: #9191a4;
+  --site-clay: #9a9aa8;
+  --site-blue: #8ecbff;
+  --site-blue-soft: #0f2538;
+  --site-violet: #b09bff;
+  --site-pink: #ff86d3;
+  --site-pink-soft: #34142c;
+  --site-ok: #7cdca6;
+  --site-warn: #ffb37a;
+  --site-nav-bg: rgba(8, 8, 12, 0.8);
+  --site-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 30px 60px -30px #000;
+  --site-grad: linear-gradient(100deg, var(--site-blue), var(--site-violet) 52%, var(--site-pink));
+}

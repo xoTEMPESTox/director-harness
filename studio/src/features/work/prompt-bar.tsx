@@ -75,7 +75,7 @@ export function PromptBar({ shot, job }: { shot: Shot; job: JobSlot }) {
               ? "Nothing to build a prompt from yet. Describe the shot here, or add a character or arena and rebuild."
               : `Build the handoff to fill in the prompt for ${shot.id}`
           }
-          className="max-h-28 min-h-16 w-full"
+          className="max-h-28 min-h-16 w-full max-sm:max-h-20"
         />
         {handoff.data && (
           <InputGroupAddon align="block-end" className="cursor-default pb-0">
@@ -137,7 +137,10 @@ export function PromptBar({ shot, job }: { shot: Shot; job: JobSlot }) {
               disabled={handoff.isFetching}
             >
               {handoff.isFetching ? <Spinner /> : <PackageIcon />}
-              {handoff.data ? "Rebuild handoff" : "Build handoff"}
+              <span>
+                {handoff.data ? "Rebuild" : "Build"}
+                <span className="max-sm:sr-only"> handoff</span>
+              </span>
             </InputGroupButton>
             {!manual && (
               <InputGroupButton

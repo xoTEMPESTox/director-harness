@@ -7,12 +7,20 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import { useAction, useApi, useProjectCache, useProjectId, useProjectState } from "@/lib/backend"
+import {
+  useAction,
+  useApi,
+  useNeedsBackend,
+  useProjectCache,
+  useProjectId,
+  useProjectState,
+} from "@/lib/backend"
 
 export function Brief() {
   const api = useApi()
   const projectId = useProjectId()
   const cache = useProjectCache()
+  const needsBackend = useNeedsBackend()
   const { data: state } = useProjectState()
   /** null while reading; the text being edited otherwise. */
   const [draft, setDraft] = useState<string | null>(null)
@@ -35,7 +43,7 @@ export function Brief() {
             variant="ghost"
             size="sm"
             className="ms-auto"
-            onClick={() => setDraft(state.brief)}
+            onClick={() => needsBackend() || setDraft(state.brief)}
           >
             Edit
           </Button>

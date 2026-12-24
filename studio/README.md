@@ -23,13 +23,36 @@ npm run dev:mock   # the app, pointed at it
 
 `MOCK_AGENT=0 npm run mock` acts like a backend with no Anthropic key.
 
+## Inside the docs site
+
+The docs site serves the same app at `<site>/studio/`, under the site's own top bar:
+
+```bash
+npm run build:site                                      # writes ../docs/studio, which is committed
+npx vite preview --outDir ../docs --port 5190           # the whole site; the Studio is at /studio/
+```
+
+The colours, sizes and typefaces come from `docs/assets/style.css`: `build:site` copies its custom properties into
+`src/site-tokens.css`, `src/index.css` maps them to the shadcn variables, and both builds use them. The site's top bar is
+in `src/site.css`. Rebuild and commit after changing the app or the site's style. `python -m http.server` works too, but it can't seek in videos, so
+thumbnails show the first frame there.
+
+- **Without a backend** it opens a saved, read-only project. `src/lib/example.ts` implements the same `Api` type as
+  `createApi`, from `src/example/malenia.json` and the media in `docs/assets`. Anything it can't do throws
+  `NeedsBackendError`, and `useAction` answers that with the connect dialog.
+- **With a backend** it goes live. The page keeps looking at the saved address, `http://localhost:8000` by default, and
+  switches by itself. In Chrome a public page needs permission for that, so there it waits for the first click on Connect.
+- The backend has to know the site: `STUDIO_ORIGINS=https://your.site` in its `.env`. Pages on localhost are always allowed.
+
+`npm run build` leaves the example and the site bar out. That is the build the backend serves.
+
 ## Build and check
 
 ```bash
 npm run build      # writes dist/
 npm run lint
 npm test           # unit tests
-npm run test:e2e   # Playwright against its own mock; first time: npx playwright install chromium
+npm run test:e2e   # Playwright against its own mock, and the site build; first time: npx playwright install chromium
 ```
 
 The mock shows small placeholders from `mock/fixtures`. Files in `mock/media` (git-ignored) are shown instead when they
@@ -37,7 +60,7 @@ have the same name, such as `mock/media/shots/s01.mp4`.
 
 ## Deploy to Vercel
 
-Only the page is hosted. Rendering, keys and files stay on the visitor's machine, in their own backend.
+For the Studio on its own, without the docs site and the example. Only the page is hosted. Rendering, keys and files stay on the visitor's machine, in their own backend.
 
 1. Import the repo and set **Root Directory** to `studio`. Vercel detects Vite: build `npm run build`, output `dist`.
 2. The page looks for a backend on `http://localhost:8000`. Set `VITE_BACKEND_URL` at build time for another default;

@@ -15,7 +15,7 @@ import { AddressForm } from "@/features/shell/address-form"
 import { isOriginRefused } from "@/lib/api"
 import { useBackend } from "@/lib/backend"
 
-function Command({ text }: { text: string }) {
+export function Command({ text }: { text: string }) {
   return (
     <div className="flex w-full items-center gap-2 rounded-lg border bg-card py-1.5 ps-3 pe-1.5">
       <code className="min-w-0 flex-1 text-start text-sm break-all">{text}</code>

@@ -27,7 +27,7 @@ import { Button } from "@/components/ui/button"
 import { ClipCard, HandoffCard, RenderCard } from "@/features/agent/cards"
 import { useChatHistoryStatus } from "@/features/agent/runtime"
 import { useOpenSettings } from "@/features/settings/settings-dialog"
-import { useAssets, useHealth, useProjectState } from "@/lib/backend"
+import { useAssets, useBackend, useHealth, useProjectState } from "@/lib/backend"
 import { describeTool } from "@/lib/chat"
 import { ASSET_KINDS, type Icon } from "@/lib/kinds"
 import { createMentionFormatter, mentionCategories, SHOT_MENTION } from "@/lib/mentions"
@@ -160,12 +160,18 @@ export function AgentPanel() {
   useAssistantDataUI({ name: "clip", render: ClipCard })
   useAssistantDataUI({ name: "handoff", render: HandoffCard })
   const openSettings = useOpenSettings()
+  const { example } = useBackend()
   const health = useHealth()
   const sdkMissing = health.data?.agent_reason === "sdk_missing"
   const history = useChatHistoryStatus()
 
   return (
     <div className="flex h-full flex-col bg-card [&_.aui-root]:bg-card [&_.aui-thread-viewport-footer]:bg-card">
+      {example && (
+        <p className="shrink-0 border-b px-4 py-2 text-xs text-muted-foreground">
+          Scripted sample chat. Connect a backend to talk to the agent.
+        </p>
+      )}
       {health.data && !health.data.agent && (
         <Alert className="m-3 mb-0 w-auto">
           <KeyRoundIcon />

@@ -2,7 +2,7 @@ import { useCallback, useSyncExternalStore } from "react"
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query"
 import { ClapperboardIcon, WifiOffIcon } from "lucide-react"
 
-import { Alert, AlertTitle } from "@/components/ui/alert"
+import { Alert, AlertAction, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -16,12 +16,13 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { SettingsProvider } from "@/features/settings/settings-dialog"
+import { ConnectDialog, ExampleNotice } from "@/features/shell/connect-dialog"
 import { Disconnected } from "@/features/shell/disconnected"
 import { NewProjectDialog } from "@/features/shell/new-project"
 import { TopBar } from "@/features/shell/top-bar"
 import { WorkspaceView } from "@/features/shell/workspace"
 import { ApiError } from "@/lib/api"
-import { BackendProvider, queries, useApi, useHealth, WorkspaceProvider } from "@/lib/backend"
+import { BackendProvider, queries, useBackend, useHealth, WorkspaceProvider } from "@/lib/backend"
 
 const client = new QueryClient({
   defaultOptions: {
@@ -40,6 +41,7 @@ export function App() {
         <BackendProvider>
           <SettingsProvider>
             <Shell />
+            <ConnectDialog />
           </SettingsProvider>
         </BackendProvider>
         <Toaster
@@ -72,7 +74,7 @@ function useHashProject() {
 }
 
 function Shell() {
-  const api = useApi()
+  const { api, showExample } = useBackend()
   const health = useHealth()
   const projects = useQuery({ ...queries.projects(api), enabled: health.isSuccess })
   const [wanted, open] = useHashProject()
@@ -81,10 +83,18 @@ function Shell() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
       <TopBar projects={projects.data} project={project} onOpen={open} />
+      <ExampleNotice className="h-10 w-full justify-start rounded-none border-0 border-b pe-3 md:hidden" />
       {health.isError && health.data && (
         <Alert className="rounded-none border-x-0 border-t-0 py-2" role="status">
           <WifiOffIcon />
           <AlertTitle>Lost the backend. Trying again every few seconds.</AlertTitle>
+          {showExample && (
+            <AlertAction className="top-1">
+              <Button size="sm" variant="outline" onClick={showExample}>
+                Show the example
+              </Button>
+            </AlertAction>
+          )}
         </Alert>
       )}
       {health.isError && !health.data ? (

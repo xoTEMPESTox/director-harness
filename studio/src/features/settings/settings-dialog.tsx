@@ -33,8 +33,16 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
-import type { Provider, ProviderField } from "@/lib/api"
-import { queries, useAction, useApi, useHealth, useSettings } from "@/lib/backend"
+import { isLocalPage, type Provider, type ProviderField } from "@/lib/api"
+import {
+  queries,
+  useAction,
+  useApi,
+  useBackend,
+  useHealth,
+  useNeedsBackend,
+  useSettings,
+} from "@/lib/backend"
 
 const ABOUT: Record<Provider["kind"], string> = {
   manual: "You get the prompt and files, run them in any video tool, and bring the clip back.",
@@ -54,10 +62,12 @@ export const useOpenSettings = () => useContext(OpenSettingsContext)
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const show = useCallback(() => setOpen(true), [])
+  // One dialog at a time: the connect dialog takes its place, and it returns when that is closed.
+  const { example } = useBackend()
   return (
     <OpenSettingsContext value={show}>
       {children}
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open && !example?.isConnectOpen} onOpenChange={setOpen}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>Settings</DialogTitle>
@@ -72,8 +82,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     </OpenSettingsContext>
   )
 }
-
-const isLocalPage = ["localhost", "127.0.0.1"].includes(location.hostname)
 
 function useSaveSettings() {
   const api = useApi()
@@ -262,11 +270,17 @@ function SettingField({ field }: { field: ProviderField }) {
 
 function TestProvider({ provider }: { provider: Provider }) {
   const api = useApi()
+  const needsBackend = useNeedsBackend()
   const test = useMutation({ mutationFn: () => api.testProvider(provider.id) })
   const result = test.isError ? { ok: false, message: test.error.message } : test.data
   return (
     <div className="flex items-center gap-3">
-      <Button variant="secondary" size="sm" onClick={() => test.mutate()} disabled={test.isPending}>
+      <Button
+        variant="secondary"
+        size="sm"
+        onClick={() => needsBackend() || test.mutate()}
+        disabled={test.isPending}
+      >
         {test.isPending && <Spinner />}
         Test
       </Button>

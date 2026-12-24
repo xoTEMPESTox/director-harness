@@ -234,7 +234,7 @@ export function createApi(base: string) {
 }
 export type Api = ReturnType<typeof createApi>
 
-const FALLBACK = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000"
+export const FALLBACK = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000"
 
 /** Same origin when the backend serves this page, otherwise the local default. */
 export async function detectBackend(): Promise<string> {
@@ -255,4 +255,35 @@ export async function isOriginRefused(base: string): Promise<boolean> {
   } catch {
     return false
   }
+}
+
+/** What is at an address someone typed. "refused": it is there, but won't answer this page's origin. */
+export async function probeBackend(base: string): Promise<"ok" | "refused" | "other" | "silent"> {
+  try {
+    return (await createApi(base).health())?.ok ? "ok" : "other"
+  } catch (error) {
+    if (error instanceof ApiError && error.status > 0) return "other"
+    return (await isOriginRefused(base)) ? "refused" : "silent"
+  }
+}
+
+const isLocal = (host: string) => ["localhost", "127.0.0.1"].includes(host)
+export const isLocalPage = isLocal(location.hostname)
+
+/**
+ * Chrome asks the visitor before a public page may call localhost. Looking for a backend in the background must
+ * not be what triggers that question, so until it has been answered only the Connect button makes the call.
+ */
+export async function mayProbe(base: string): Promise<boolean> {
+  if (isLocalPage || !isLocal(new URL(base).hostname)) return true
+  // Chrome 145 renamed the permission; other browsers know neither name and don't ask.
+  for (const name of ["loopback-network", "local-network-access"]) {
+    try {
+      const { state } = await navigator.permissions.query({ name: name as PermissionName })
+      return state === "granted"
+    } catch {
+      // unknown name
+    }
+  }
+  return true
 }

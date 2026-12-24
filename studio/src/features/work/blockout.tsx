@@ -16,7 +16,14 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { JobProgress, useJob } from "@/features/work/job"
 import type { ProjectState, Shot } from "@/lib/api"
-import { useAction, useApi, useProjectCache, useProjectId, useWorkspace } from "@/lib/backend"
+import {
+  useAction,
+  useApi,
+  useBackend,
+  useProjectCache,
+  useProjectId,
+  useWorkspace,
+} from "@/lib/backend"
 import { totalSeconds } from "@/lib/shots"
 import { cn } from "@/lib/utils"
 
@@ -26,6 +33,7 @@ export function BlockoutStage({ project }: { project: ProjectState }) {
   const api = useApi()
   const projectId = useProjectId()
   const { media } = useApi()
+  const { example } = useBackend()
   const cache = useProjectCache()
   const { setPanel } = useWorkspace()
   const { shots } = project
@@ -128,7 +136,8 @@ export function BlockoutStage({ project }: { project: ProjectState }) {
           <span className="text-sm text-muted-foreground tabular-nums">
             {shots.length} in {totalSeconds(shots)} s
           </span>
-          {project.locked ? (
+          {/* The example is locked to show its clips; it still shows where rendering happens. */}
+          {project.locked && !example ? (
             <p className="ms-auto text-sm text-muted-foreground">Unlock to render again.</p>
           ) : (
             <div className="ms-auto flex items-center gap-2">

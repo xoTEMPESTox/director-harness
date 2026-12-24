@@ -78,8 +78,7 @@ def blender(log, *args):
 
 # ---------- animatic ----------
 
-def render_shot(project, sid, size):
-    out = OUT / project
+def render_shot(project, sid, size, out):
     shutil.rmtree(out / 'frames' / sid, ignore_errors=True)
     blender(out / 'log' / f'{sid}.log', '--factory-startup', '--python-exit-code', 1, '-P', ROOT / 'harness' / 'blender_shot.py',
             '--', project, sid, out, *size)
@@ -90,17 +89,18 @@ def encode_shot(out, sid, title, seconds):
     (out / 'shots').mkdir(exist_ok=True)                      # the label goes through a file, so any character is safe
     (out / 'shots' / f'{sid}.txt').write_text(f'{sid.upper()}  {title}  {seconds:g}s', encoding='utf-8')
     ffmpeg('-framerate', FPS, '-i', out / 'frames' / sid / '%04d.png',
-           '-vf', f'drawtext={FONT}:textfile={sid}.txt:expansion=none:x=16:y=h-40:fontsize=24:fontcolor=white:'
+           '-vf', f'drawtext={FONT}:textfile={sid}.txt:expansion=none:x=h*16/540:y=h-h*40/540:fontsize=h*24/540:fontcolor=white:'
                   'box=1:boxcolor=black@0.6', *X264, out / 'shots' / f'{sid}.mp4', cwd=out / 'shots')
 
 
-def animatic(project, ids=None, size=(960, 540), jobs=4, rendered=lambda sid: None):
-    """Render and label the shots, then recut every shot rendered so far. `rendered` is called after each one."""
-    todo, out = pick(project, ids), OUT / project
+def animatic(project, ids=None, size=(960, 540), jobs=4, rendered=lambda sid: None, out=None):
+    """Render and label the shots, then recut every shot rendered so far. `rendered` is called after each one.
+    `out` replaces out/<project>, for a second render at another size."""
+    todo, out = pick(project, ids), Path(out or OUT / project).resolve()
     check_assets(project)
 
     def one(shot):
-        render_shot(project, shot[0], size)
+        render_shot(project, shot[0], size, out)
         encode_shot(out, *shot)
         rendered(shot[0])
     with futures.ThreadPoolExecutor(max_workers=jobs) as ex:

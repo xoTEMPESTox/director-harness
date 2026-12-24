@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<!-- TODO: the project name (blockout-harness) and the GitHub address (xoTEMPESTox/REPO_NAME) are placeholders.
-     Find and replace both across docs/*.html once they are decided. og:image also needs the full site address then. -->
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Model trials | blockout-harness</title>
-  <meta name="description" content="The trial log: every image and video model tried so far, with clips, settings, verdicts and what each failure taught.">
-  <meta property="og:title" content="Model trials | blockout-harness">
-  <meta property="og:description" content="The trial log: every image and video model tried so far, with clips, settings, verdicts and what each failure taught.">
+  <title>Reskin trials: what each video model does with a blockout | director-harness</title>
+  <meta name="description" content="Measured results from an end-to-end video-to-video harness: what Gemini video and Wan 2.2 Fun Control keep from a blockout, with clips, settings and what each run taught.">
+  <meta property="og:title" content="Reskin trials: what each video model does with a blockout | director-harness">
+  <meta property="og:description" content="Measured results from an end-to-end video-to-video harness: what Gemini video and Wan 2.2 Fun Control keep from a blockout, with clips, settings and what each run taught.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/og.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -17,23 +15,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/vendor/fonts/archivo-112.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script>
     document.documentElement.dataset.theme = localStorage.getItem('theme') ||
       (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
   </script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header class="navbar">
     <nav class="nav-container" aria-label="Main">
-      <a href="index.html" class="nav-brand"><img src="assets/favicon.svg" alt="" width="24" height="24">blockout-harness</a>
+      <a href="index.html" class="nav-brand"><img src="assets/favicon.svg" alt="" width="24" height="24">director-harness</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="harness.html" class="nav-link">Harness</a></li>
         <li><a href="trials.html" class="nav-link" aria-current="page">Trials</a></li>
         <li><a href="studio.html" class="nav-link">Studio</a></li>
-        <li><a href="https://github.com/xoTEMPESTox/REPO_NAME" class="nav-link">GitHub</a></li>
+        <li><a href="https://github.com/xoTEMPESTox/director-harness" class="nav-link">GitHub</a></li>
       </ul>
       <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch between light and dark theme">
         <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
@@ -48,35 +48,38 @@
   <main id="main">
 <header class="page-hero">
       <div class="container">
-        <h1>Model trials</h1>
-        <p>What I tried, what came out, and what I said when I saw it. The video runs are from 23 December 2026.</p>
+        <h1 data-intro>Model trials</h1>
+        <p data-intro>The last stage of the cycle: the same blockouts through different video models, side by side, with settings and what each run taught. The runs are from 23 and 24 December 2026.</p>
       </div>
     </header>
     <div class="container docs-layout">
       <aside class="docs-sidebar">
         <nav aria-label="On this page"><ul>
-          <li><a class="sidebar-link" href="#summary">Where it stands</a></li>
+          <li><a class="sidebar-link" href="#summary">Results so far</a></li>
           <li><a class="sidebar-link" href="#sheets">Look sheets</a></li>
           <li><a class="sidebar-link" href="#gemini">Gemini video</a></li>
           <li><a class="sidebar-link" href="#wan">Wan 2.2 Fun Control</a></li>
+          <li><a class="sidebar-link" href="#auto">Automatic runs</a></li>
           <li><a class="sidebar-link" href="#prompts">Prompt lessons</a></li>
           <li><a class="sidebar-link" href="#next">Next: Seedance</a></li>
         </ul></nav>
       </aside>
       <article class="prose">
-<h2 id="summary">Where it stands</h2>
+<h2 id="summary">Results so far</h2>
+<p>The cycle runs all the way to a reskinned clip, and the two models tested solve opposite halves of the job. I have not accepted a take as a final clip yet. The open problem is now specific: get the look and the camera from the same run.</p>
 <div class="table-wrapper" tabindex="0" role="region" aria-label="Findings per model">
 <table>
-  <thead><tr><td></td><th scope="col">Gemini video</th><th scope="col">Wan 2.2 Fun Control 14B, local</th><th scope="col">Seedance</th></tr></thead>
+  <thead><tr><td></td><th scope="col">Gemini video</th><th scope="col">Wan 2.2 Fun Control 14B</th><th scope="col">Seedance 2.6</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Follows the look sheets</th><td><span class="yes">Yes.</span> Designs stay close to the sheets.</td><td><span class="no">Partly.</span> Takes one reference image, and that image’s background takes over the shot.</td><td rowspan="4">Not run yet. This is the next test.</td></tr>
-    <tr><th scope="row">Follows the blockout camera</th><td><span class="no">No.</span> Treats the blockout as loose inspiration.</td><td><span class="yes">Yes,</span> almost exactly, through a depth pass.</td></tr>
-    <tr><th scope="row">What it does with blockout shapes</th><td>Ignores them.</td><td>Copies them literally. Boxes come out as boxes.</td></tr>
-    <tr><th scope="row">My verdict</th><td>“generated slop”</td><td>“this is literal trash, what am I even seeing”</td></tr>
+    <tr><th scope="row">How it ran</th><td>By hand, in the Gemini web app</td><td>Local ComfyUI, now also automatic through the harness</td><td rowspan="5">Not run yet. This is the next test.</td></tr>
+    <tr><th scope="row">Look sheets</th><td><span class="yes">Followed.</span> Designs stay close to the sheets.</td><td><span class="no">Partly.</span> Takes one reference image, and that image’s background takes over the shot.</td></tr>
+    <tr><th scope="row">Blockout camera</th><td><span class="no">Loosely.</span> The shot order and some framings carry over; the opening shot is filmed from the other side.</td><td><span class="yes">Followed</span> almost exactly, through a depth pass.</td></tr>
+    <tr><th scope="row">Blockout shapes</th><td>Replaced with its own.</td><td>Copied literally. Boxes come out as boxes.</td></tr>
+    <tr><th scope="row">What it proved</th><td>Reference images control the look.</td><td>A depth pass from the blockout locks the camera.</td></tr>
   </tbody>
 </table>
 </div>
-<p>One model has the eye and the other has the discipline. The next test is whether Seedance, which accepts a reference video together with reference images, can do both.</p>
+<p>My unedited notes and verdicts are in the <a href="https://github.com/xoTEMPESTox/director-harness/blob/main/projects/malenia/TRIALS.md">raw trial log</a>.</p>
 
 <h2 id="sheets">Look sheets</h2>
 <p>Before any video, the characters and the arena needed a fixed look. I wanted a sci-fi restyle that kept each design recognisable, and three approaches got a proper try:</p>
@@ -110,50 +113,51 @@
 </div>
 
 <h2 id="gemini">Gemini video</h2>
-<p>I gave it the first 8 seconds of the mannequin blockout, three look sheets, and a prompt saying the video is a stand-in for camera and staging.</p>
-<blockquote class="verdict"><p>“generated slop”</p><footer>My verdict. It “did not follow camera vision”.</footer></blockquote>
-<p>The designs are close to the sheets. The staging is its own: a burst of light I never asked for covers the transition, and the framing drifts from the blockout from the first shot.</p>
-<p>Then I sent the older box blockout with a shot-by-shot prompt that said the blue box is the hero and the pink box is the boss.</p>
-<blockquote class="verdict"><p>“another absolute low quality trash video”</p><footer>My verdict. Good at the reference art, bad at everything else.</footer></blockquote>
+<p>I ran these by hand in the Gemini web app. The first run got 8 seconds of the mannequin blockout, three look sheets, and a prompt saying the video is a stand-in for camera and staging.</p>
+<figure class="media wipe" data-panes="Blockout|Gemini">
+  <video controls muted loop playsinline preload="none" data-inview width="1664" height="468"
+         poster="assets/video/cycle.jpg" src="assets/video/cycle.mp4" aria-label="Blockout and its Gemini reskin playing together"></video>
+  <figcaption><strong>The strongest shot.</strong> The over-the-shoulder reveal lines up with the blockout, and both characters match their sheets.</figcaption>
+</figure>
+<p>Not all of it held. In the opening shot the hero walks away from the camera, not towards it, and the model added a burst of light to cover the cut. The second run used the older box blockout and a shot-by-shot prompt that named the blue box as the hero and the pink box as the boss.</p>
 <div class="media-grid">
 <figure class="media">
   <video controls muted loop playsinline preload="none" width="960" height="540"
          poster="assets/video/gemini_mannequin.jpg" src="assets/video/gemini_mannequin.mp4" aria-label="Gemini result from the mannequin blockout"></video>
-  <figcaption><strong>From the mannequin blockout.</strong> Right costume, wrong camera.</figcaption>
+  <figcaption><strong>From the mannequin blockout, whole clip.</strong> Costumes and cavern follow the sheets. The gate shot is Gemini’s own staging, and so is the close-up after the eight seconds it was given.</figcaption>
 </figure>
 <figure class="media">
   <video controls muted loop playsinline preload="none" width="960" height="540"
          poster="assets/video/gemini_boxes.jpg" src="assets/video/gemini_boxes.mp4" aria-label="Gemini result from the box blockout"></video>
-  <figcaption><strong>From the box blockout.</strong> The shot order loosely follows. The framing and the action do not, and the sparks are invented.</figcaption>
+  <figcaption><strong>From the box blockout.</strong> Full characters from plain boxes, in roughly the planned shot order. Framing, action and sparks are partly invented.</figcaption>
 </figure>
 </div>
-<p><strong>Takeaway:</strong> Gemini respects reference images and treats a reference video as a suggestion, whatever the blockout looks like.</p>
+<p><strong>Lesson:</strong> Gemini respects reference images and treats a reference video as a suggestion, however detailed the blockout is. It is the model to beat on look.</p>
 
 <h2 id="wan">Wan 2.2 Fun Control</h2>
-<p>This one runs locally in ComfyUI. It gets one reference image per take and a depth pass rendered straight from the shot’s <code>.blend</code> file, at 832×480 and 16 fps. Every pair below has the blockout on the left.</p>
+<p>This one runs locally in ComfyUI, free and repeatable. These takes came from the first round, before the harness could queue the job itself. The model gets one reference image per take and a depth pass rendered straight from the shot’s <code>.blend</code> file, at 832×480 and 16 fps. Every pair below has the blockout on the left. Move across a picture to wipe between the two.</p>
 <div class="media-grid">
-<figure class="media">
-  <video controls muted loop playsinline preload="none" width="1280" height="370"
+<figure class="media wipe" data-panes="Blockout|Wan 2.2">
+  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
          poster="assets/video/wan_s03.jpg" src="assets/video/wan_s03.mp4" aria-label="Blockout beside Wan result, boss waiting"></video>
-  <figcaption><strong>Boss waiting, 20 steps.</strong> Camera and pose followed almost exactly. The cape is a rigid slab because the blockout’s hair was one. The lake comes from the reference photo; I had asked for a cavern.</figcaption>
+  <figcaption><strong>Boss waiting, 20 steps.</strong> Camera and pose followed almost exactly. The cape is a rigid slab because the blockout had one, and the background comes from the reference image, not from the prompt.</figcaption>
 </figure>
-<figure class="media">
-  <video controls muted loop playsinline preload="none" width="1280" height="370"
+<figure class="media wipe" data-panes="Blockout|Wan 2.2">
+  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
          poster="assets/video/wan_s01.jpg" src="assets/video/wan_s01.mp4" aria-label="Blockout beside Wan result, gate walk"></video>
-  <figcaption><strong>Gate walk, 4 steps.</strong> Followed exactly, and it looks like a textured blockout: flat walls, plain doorway, simple dress.</figcaption>
+  <figcaption><strong>Gate walk, 4 steps.</strong> Followed exactly. Flat walls and a plain doorway in the blockout give flat walls and a plain doorway in the clip, so the set needs more modelling.</figcaption>
 </figure>
-<figure class="media">
-  <video controls muted loop playsinline preload="none" width="1280" height="370"
+<figure class="media wipe" data-panes="Blockout|Wan 2.2">
+  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
          poster="assets/video/wan_boxes_s08.jpg" src="assets/video/wan_boxes_s08.mp4" aria-label="Box blockout beside Wan result"></video>
-  <figcaption><strong>Box blockout, 20 steps.</strong> The hero is a white box with a ball for a head, exactly as modelled.</figcaption>
+  <figcaption><strong>Box blockout, 20 steps.</strong> The hero is a white box with a ball for a head, exactly as modelled. This is the clearest proof that geometry carries through.</figcaption>
 </figure>
-<figure class="media">
-  <video controls muted loop playsinline preload="none" width="1280" height="370"
+<figure class="media wipe" data-panes="Blockout|Wan 2.2">
+  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
          poster="assets/video/wan_nocontrol_s03.jpg" src="assets/video/wan_nocontrol_s03.mp4" aria-label="Blockout beside Wan result generated without a control pass"></video>
-  <figcaption><strong>No depth pass, 20 steps.</strong> The best-looking character of all of them, in a static wide shot I did not direct.</figcaption>
+  <figcaption><strong>No depth pass, 20 steps.</strong> The best-looking character of the Wan takes, in a static wide shot I did not direct. This is the look to reach with the camera locked.</figcaption>
 </figure>
 </div>
-<blockquote class="verdict"><p>“this is literal trash, what am I even seeing”</p><footer>My verdict on the joined mannequin takes.</footer></blockquote>
 <h3>What the depth pass does</h3>
 <div class="stills">
 <figure class="media">
@@ -173,8 +177,14 @@
   <figcaption>Without it</figcaption>
 </figure>
 </div>
-<p>Same shot, same moment, same reference image. The depth pass buys the camera and the pose, and pays for them with the character.</p>
-<p><strong>Takeaway:</strong> depth is obeyed so literally that the result inherits the blockout’s shapes. If I want a cape, the blockout needs a cape.</p>
+<p>Same shot, same moment, same reference image. The depth pass buys the camera and the pose, and the price is some of the character’s detail.</p>
+<p><strong>Lesson:</strong> depth is obeyed so literally that the result inherits the blockout’s shapes. If I want a flowing cape, the blockout needs a flowing cape.</p>
+<h3>Boxes against mannequins</h3>
+<figure class="media wipe" data-panes="Box blockout|Gemini|Wan 2.2, local">
+  <video controls muted loop playsinline preload="none" data-inview width="2496" height="468"
+         poster="assets/video/compare_oldstyle.jpg" src="assets/video/compare_oldstyle.mp4" aria-label="Box-figure blockout, Gemini result and Wan 2.2 result playing together"></video>
+  <figcaption><strong>The older box blockout through both models.</strong> Wan gets visibly better when the boxes become mannequins. Gemini looks much the same, because the sheets drive its look.</figcaption>
+</figure>
 <h3>Settings</h3>
 <div class="table-wrapper" tabindex="0" role="region" aria-label="Wan settings">
 <table>
@@ -187,8 +197,21 @@
 </table>
 </div>
 
+<h2 id="auto">Automatic runs through the harness</h2>
+<p>After that round I made Wan a provider, so the harness does the whole step: depth pass, reference crop, prompt, ComfyUI job, saved clip. Two shots have been through it, both at 4 steps.</p>
+<figure class="media wipe" data-panes="Code render|Depth pass|Reskin: Wan 2.2, local" data-start="2">
+  <video controls muted loop playsinline preload="none" data-inview width="2496" height="480"
+         poster="assets/video/auto_d2.jpg" src="assets/video/auto_d2.mp4" aria-label="Code render, depth pass and Wan 2.2 reskin of the same lunge playing together"></video>
+  <figcaption><strong>Demo, shot d2.</strong> Code render, depth pass, reskin. There was no reference image, so the look comes from the prompt alone: stone court, pale sky and red cape arrived, the armour did not.</figcaption>
+</figure>
+<figure class="media wipe" data-panes="Blockout|Wan 2.2, through the harness">
+  <video controls muted loop playsinline preload="none" data-inview width="1664" height="480"
+         poster="assets/video/auto_s02.jpg" src="assets/video/auto_s02.mp4" aria-label="Blockout beside the Wan clip the harness generated, over-the-shoulder reveal"></video>
+  <figcaption><strong>Boss duel, shot s02, in 52 seconds.</strong> The hat has the blue veins from its sheet and the camera move is exact. The body is still a mannequin, which makes a modelled robe the next change to the blockout.</figcaption>
+</figure>
+
 <h2 id="prompts">Prompt lessons</h2>
-<p>These rules came out of the failed runs and the prompt reviews. I have not tested them one at a time.</p>
+<p>These rules came out of the runs above and the prompt reviews. I have not tested them one at a time.</p>
 <ul>
   <li><strong>Give each reference a job.</strong> “Image 1 is the hero’s costume. The video sets camera and timing.” Otherwise the model has to guess what each attachment is for.</li>
   <li><strong>Use single-view crops.</strong> A sheet with front, side and back views invites the model to draw three people, or the grey studio behind them.</li>
@@ -198,8 +221,8 @@
 </ul>
 
 <h2 id="next">Next: Seedance</h2>
-<p>The package is ready: a short mannequin previs, single-view crops of the hero and the boss, the arena, and a prompt with the locked and free split. The run has not happened yet, so there is nothing to show.</p>
-<p>I will call it a pass if the camera follows the blockout and the hero still looks like her sheet in the same clip. Neither model above managed that.</p>
+<p>The package is ready: a short mannequin previs, single-view crops of the hero and the boss, the arena, and a prompt with the locked and free split. The run has not happened yet.</p>
+<p>It is a pass if the camera follows the blockout and the hero looks like her sheet in the same clip. That would join the two halves that Gemini and Wan each proved separately. Seedance is wired into the harness through fal.ai, so once I add a key the run is the same single call.</p>
       </article>
     </div>
   </main>
@@ -224,12 +247,13 @@
         <div>
           <h2>Elsewhere</h2>
           <ul>
-            <li><a href="https://github.com/xoTEMPESTox/REPO_NAME">Source on GitHub</a></li>
+            <li><a href="https://github.com/xoTEMPESTox/director-harness">Source on GitHub</a></li>
             <li><a href="https://pokedreamer.priyanshusah.com/">PokéDreamer</a></li>
             <li><a href="https://production-ai.priyanshusah.com/">Production AI Engineering</a></li>
           </ul>
         </div>
       </div>
+      <p class="footer-mark" aria-hidden="true">director-harness</p>
       <p class="footer-bottom">By <a href="https://github.com/xoTEMPESTox">@xoTEMPESTox</a></p>
     </div>
   </footer>

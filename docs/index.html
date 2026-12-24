@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<!-- TODO: the project name (blockout-harness) and the GitHub address (xoTEMPESTox/REPO_NAME) are placeholders.
-     Find and replace both across docs/*.html once they are decided. og:image also needs the full site address then. -->
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>blockout-harness: agents that direct before they generate</title>
-  <meta name="description" content="An agent harness that turns a reference video and director’s notes into a Blender blockout written in Python, then hands it to video models to reskin. Every trial is logged, failures included.">
-  <meta property="og:title" content="blockout-harness: agents that direct before they generate">
-  <meta property="og:description" content="An agent harness that turns a reference video and director’s notes into a Blender blockout written in Python, then hands it to video models to reskin. Every trial is logged, failures included.">
+  <title>director-harness: an end-to-end video-to-video agent harness</title>
+  <meta name="description" content="An agent-run video-to-video harness. A reference video and director’s notes become a 3D scene written as code, a video model reskins it, and every run is compared and logged for the next pass.">
+  <meta property="og:title" content="director-harness: an end-to-end video-to-video agent harness">
+  <meta property="og:description" content="An agent-run video-to-video harness. A reference video and director’s notes become a 3D scene written as code, a video model reskins it, and every run is compared and logged for the next pass.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/og.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -17,23 +15,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/vendor/fonts/archivo-112.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script>
     document.documentElement.dataset.theme = localStorage.getItem('theme') ||
       (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
   </script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header class="navbar">
     <nav class="nav-container" aria-label="Main">
-      <a href="index.html" class="nav-brand"><img src="assets/favicon.svg" alt="" width="24" height="24">blockout-harness</a>
+      <a href="index.html" class="nav-brand"><img src="assets/favicon.svg" alt="" width="24" height="24">director-harness</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
         <li><a href="harness.html" class="nav-link">Harness</a></li>
         <li><a href="trials.html" class="nav-link">Trials</a></li>
         <li><a href="studio.html" class="nav-link">Studio</a></li>
-        <li><a href="https://github.com/xoTEMPESTox/REPO_NAME" class="nav-link">GitHub</a></li>
+        <li><a href="https://github.com/xoTEMPESTox/director-harness" class="nav-link">GitHub</a></li>
       </ul>
       <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch between light and dark theme">
         <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
@@ -47,76 +47,134 @@
 
   <main id="main">
 <section class="hero">
-      <div class="container">
-        <h1>blockout-harness</h1>
-        <p class="hero-subtitle">Lock the camera and the action in code. Let the video model paint over it.</p>
-        <p class="hero-desc">This is an agent harness that turns a reference video and my director’s notes into a Blender blockout written as Python, then hands that blockout to video models to reskin. I log every trial, including the ones that failed, and so far no model has kept both the camera and the look.</p>
-        <div class="actions">
+      <div class="hero-media"><img src="assets/img/hero.webp" alt="One shot in two states: the reskinned hero and cavern in colour, turning into the grey clay blockout it was made from" width="1280" height="720" fetchpriority="high"></div>
+      <div class="container hero-copy">
+        <p class="hero-name" data-intro>director-harness</p>
+        <h1 data-intro><span class="line">Reference video in, </span><span class="line clay-to-colour">reskinned video out, </span><span class="line">run by agents.</span></h1>
+        <p class="hero-desc" data-intro>An end-to-end video-to-video harness. Agents break a reference video and my notes into shots, write the scene as Python and render it in Blender. A video model then reskins it, and each result is compared with its blockout and logged for the next pass. Simple scenes can stop at the code render.</p>
+        <div class="actions" data-intro>
           <a class="btn btn-primary" href="harness.html">How the harness works</a>
-          <a class="btn" href="trials.html">Read the trials</a>
-          <a class="btn" href="https://github.com/xoTEMPESTox/REPO_NAME"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+          <a class="btn" href="studio/">Explore the Studio</a>
+          <a class="btn" href="https://github.com/xoTEMPESTox/director-harness"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
         </div>
-<figure class="media only-wide">
-  <video controls muted loop playsinline preload="none" data-inview width="1920" height="360"
-         poster="assets/video/compare_mannequin.jpg" src="assets/video/compare_mannequin.mp4" aria-label="Mannequin blockout, Gemini result and Wan 2.2 result playing together"></video>
-  <figcaption><strong>The same ten seconds, three ways.</strong> The blockout is the plan. Gemini gets the costume right and shoots its own scene. Wan keeps my camera and copies the mannequin’s proportions, down to the plank for a cape.</figcaption>
+      </div>
+      <div class="container hero-foot" data-intro>
+        <span class="key">Blockout: Python, rendered in Blender</span>
+        <span class="key colour">Reskin: Gemini video</span>
+        <span class="hero-hint"><span class="hint-mouse">Move over the picture to paint the reskin</span><span class="hint-touch">Drag over the picture to paint the reskin</span></span>
+        <button type="button" class="btn-quiet">Pause</button>
+      </div>
+    </section>
+
+    <section class="note-strip">
+      <div class="container"><p><strong>The scene as code, and its reskin.</strong> The blockout set the over-the-shoulder reveal, the drift of the camera and who stands where. My look sheets set the costumes and the cavern. I ran this Gemini clip by hand from a handoff package. The next step is to get this look from a model that also locks the camera on every shot. In the picture above the shot is slowed at both ends and looped forwards and back.</p></div>
+    </section>
+
+    <section class="section section-alt" id="outputs">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Two outputs from one harness</h2>
+          <p class="section-desc">Both start as a scene written in code. What differs is where they stop.</p>
+        </div>
+        <div class="paths outputs">
+          <div class="is-code">
+            <h3>Code video, for simple scenes</h3>
+            <p>The Blender render is the finished video. It is repeatable, free to redo, and any line can be changed. This ten-second duel needs no asset files and renders with one command, in 17 seconds on my machine.</p>
+<figure class="media spaced">
+  <video controls muted loop playsinline preload="none" data-inview width="960" height="540"
+         poster="assets/video/demo.jpg" src="assets/video/demo.mp4" aria-label="Ten-second duel between a swordsman and a caster, rendered from code"></video>
+  <figcaption><strong>The demo project.</strong> Four shots, written in Python, nothing generated.</figcaption>
 </figure>
-<figure class="media only-narrow">
-  <video controls muted loop playsinline preload="none" data-inview width="640" height="1080"
-         poster="assets/video/compare_mannequin_tall.jpg" src="assets/video/compare_mannequin_tall.mp4" aria-label="Mannequin blockout, Gemini result and Wan 2.2 result playing together"></video>
-  <figcaption><strong>The same ten seconds, three ways.</strong> The blockout is the plan. Gemini gets the costume right and shoots its own scene. Wan keeps my camera and copies the mannequin’s proportions, down to the plank for a cape.</figcaption>
+          </div>
+          <div class="is-gen">
+            <h3>Blockout and reskin, for full scenes</h3>
+            <p>The render becomes the plan: it fixes staging, timing and camera, and a video model paints the final picture. The worked example is a fan retelling of a boss duel, 13 shots and about a minute long.</p>
+<figure class="media spaced">
+  <video controls muted loop playsinline preload="none" data-inview width="960" height="540"
+         poster="assets/video/gemini_boxes.jpg" src="assets/video/gemini_boxes.mp4" aria-label="Reskinned duel, generated by Gemini from an early blockout"></video>
+  <figcaption><strong>A reskin of the fight.</strong> Generated by Gemini from an early box-figure blockout and three look sheets, run by hand. The designs hold from shot to shot; the framing is partly Gemini’s own.</figcaption>
 </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reskin">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">The reskin is a step in the harness</h2>
+          <p class="section-desc">Once a blockout is locked, one API call or one button in the Studio takes a shot from code to a generated clip. A full local run on a shot of the boss duel took 52 seconds.</p>
+        </div>
+<figure class="media wipe" data-panes="Code render|Depth pass|Reskin: Wan 2.2, local" data-start="2">
+  <video controls muted loop playsinline preload="none" data-inview width="2496" height="480"
+         poster="assets/video/auto_d2.jpg" src="assets/video/auto_d2.mp4" aria-label="Code render, depth pass and Wan 2.2 reskin of the same lunge playing together"></video>
+  <figcaption><strong>One shot, no manual step.</strong> The harness rendered the depth pass, wrote the prompt, queued the job in ComfyUI and saved the clip. Camera, poses and columns stay where the code put them. This run had no reference image, only the prompt, so the next step is to add character sheets for the look.</figcaption>
+</figure>
+
+<div class="routes">
+  <article class="card glow"><h3>ComfyUI with Wan 2.2 Fun Control</h3><p>Automatic, on my own GPU, free</p><p class="status"><span class="yes">Working.</span> Run end to end through the harness API</p></article>
+  <article class="card glow"><h3>fal.ai with Seedance 2.6</h3><p>Automatic, hosted, paid per clip</p><p class="status">Wired in, not yet run live. This is the next test</p></article>
+  <article class="card glow"><h3>Gemini, Dreamina and other web tools</h3><p>By hand: the harness builds a package with the clip, the images and the prompt, and I upload it</p><p class="status"><span class="yes">Working.</span> The Gemini clips here were made by hand from an early version of this package. Dreamina has not been run</p></article>
+</div>
       </div>
     </section>
 
     <section class="section section-alt" id="pipeline">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Two loops: a cheap one and an expensive one</h2>
-          <p class="section-desc">Staging, timing and camera get settled in the blockout, where a mistake costs a re-render. Only an approved blockout reaches a video model, where a mistake costs credits or GPU time.</p>
+          <h2 class="section-title">The whole cycle</h2>
+          <p class="section-desc">Two loops share one plan. The code loop settles staging, timing and camera, where a mistake costs a re-render. The reskin loop starts from an approved blockout, and what it teaches goes back into the next pass.</p>
         </div>
-<svg class="diagram only-wide" viewBox="0 0 1100 352" role="img" aria-labelledby="pw"><title id="pw">Reference video and director’s notes go to the lead agent. The lead briefs coding subagents, who write the blockout in Python. The render and contact sheet go back to the lead as notes for the next pass until I approve. The approved blockout becomes a handoff package, an independent reviewer checks the prompt, a video model reskins it, and the result goes into the trial log, which tells the lead what the next blockout needs.</title><defs><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
-  <g><rect x="2" y="52" width="226" height="86" rx="5"/><text class="t" x="115" y="91" text-anchor="middle">Reference video</text><text class="s" x="115" y="109" text-anchor="middle">plus my director’s notes</text></g>
-  <g><rect x="292" y="52" width="226" height="86" rx="5"/><text class="t" x="405" y="82" text-anchor="middle">Lead agent</text><text class="s" x="405" y="100" text-anchor="middle">plans the shots, writes briefs,</text><text class="s" x="405" y="118" text-anchor="middle">reviews every pass</text></g>
-  <g class="code"><rect x="582" y="52" width="226" height="86" rx="5"/><text class="t" x="695" y="82" text-anchor="middle">Coding subagents</text><text class="s" x="695" y="100" text-anchor="middle">write the blockout as Python</text><text class="s" x="695" y="118" text-anchor="middle">against a small Blender DSL</text></g>
-  <g class="code"><rect x="872" y="52" width="226" height="86" rx="5"/><text class="t" x="985" y="82" text-anchor="middle">Render and look</text><text class="s" x="985" y="100" text-anchor="middle">clips, animatic and a</text><text class="s" x="985" y="118" text-anchor="middle">contact sheet per pass</text></g>
-  <g class="code"><rect x="872" y="262" width="226" height="86" rx="5"/><text class="t" x="985" y="292" text-anchor="middle">Handoff package</text><text class="s" x="985" y="310" text-anchor="middle">blockout clip or depth pass,</text><text class="s" x="985" y="328" text-anchor="middle">look sheets, prompt</text></g>
-  <g><rect x="582" y="262" width="226" height="86" rx="5"/><text class="t" x="695" y="292" text-anchor="middle">Independent reviewer</text><text class="s" x="695" y="310" text-anchor="middle">reads the prompt before</text><text class="s" x="695" y="328" text-anchor="middle">any credits are spent</text></g>
-  <g class="gen"><rect x="292" y="262" width="226" height="86" rx="5"/><text class="t" x="405" y="292" text-anchor="middle">Video model</text><text class="s" x="405" y="310" text-anchor="middle">Gemini, local Wan 2.2,</text><text class="s" x="405" y="328" text-anchor="middle">Seedance next</text></g>
-  <g><rect x="2" y="262" width="226" height="86" rx="5"/><text class="t" x="115" y="301" text-anchor="middle">Trial log</text><text class="s" x="115" y="319" text-anchor="middle">settings, verdict, takeaway</text></g>
-  <path class="a" d="M228 95H289" marker-end="url(#aw)"/>
-  <path class="a" d="M292 305H231" marker-end="url(#aw)"/>
-  <path class="a" d="M518 95H579" marker-end="url(#aw)"/>
-  <path class="a" d="M582 305H521" marker-end="url(#aw)"/>
-  <path class="a" d="M808 95H869" marker-end="url(#aw)"/>
-  <path class="a" d="M872 305H811" marker-end="url(#aw)"/>
-  <path class="a loop" d="M985 52V22H440V49" marker-end="url(#aw)"/>
-  <text class="l" x="712" y="14" text-anchor="middle">notes for the next pass</text>
-  <path class="a" d="M985 138V259" marker-end="url(#aw)"/>
-  <text class="l" x="973" y="205" text-anchor="end">I approve the blockout</text>
-  <path class="a loop" d="M115 262V212H370V141" marker-end="url(#aw)"/>
-  <text class="l" x="242" y="203" text-anchor="middle">what the next blockout needs</text>
+<svg class="diagram only-wide" viewBox="0 0 1104 370" role="img" aria-labelledby="pw"><title id="pw">Reference video and director’s notes go to the lead agent, who breaks them into shots and briefs coding subagents. They write the scene as Python; the render and contact sheet go back to the lead as notes until I approve. For a simple scene that code-rendered video is the first output. For a full scene the locked blockout becomes a handoff package, an independent reviewer checks it, and a video model reskins it: automatically through ComfyUI, through fal.ai next, or by hand in a web tool. The second output, the reskinned clip, is compared with the blockout and logged, and the log tells the lead what the next pass needs.</title><defs><linearGradient id="tokenTint"><stop stop-color="#5cb8ff"/><stop offset=".5" stop-color="#a48cff"/><stop offset="1" stop-color="#ff78cf"/></linearGradient><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <g data-node="ref"><rect x="2" y="52" width="188" height="86" rx="5"/><text class="t" x="96" y="91" text-anchor="middle">Reference video</text><text class="s" x="96" y="109" text-anchor="middle">plus my director’s notes</text></g>
+  <g data-node="lead"><rect x="230" y="52" width="188" height="86" rx="5"/><text class="t" x="324" y="82" text-anchor="middle">Lead agent</text><text class="s" x="324" y="100" text-anchor="middle">breaks it into shots,</text><text class="s" x="324" y="118" text-anchor="middle">briefs and reviews</text></g>
+  <g data-node="coders" class="code"><rect x="458" y="52" width="188" height="86" rx="5"/><text class="t" x="552" y="82" text-anchor="middle">Coding subagents</text><text class="s" x="552" y="100" text-anchor="middle">write the scene as Python</text><text class="s" x="552" y="118" text-anchor="middle">on a small Blender DSL</text></g>
+  <g data-node="render" class="code"><rect x="686" y="52" width="188" height="86" rx="5"/><text class="t" x="780" y="82" text-anchor="middle">Render and look</text><text class="s" x="780" y="100" text-anchor="middle">animatic and contact</text><text class="s" x="780" y="118" text-anchor="middle">sheet on every pass</text></g>
+  <g data-node="out1" class="code out"><rect x="914" y="52" width="188" height="86" rx="5"/><text class="t" x="1008" y="82" text-anchor="middle">Output 1: code video</text><text class="s" x="1008" y="100" text-anchor="middle">simple scenes are</text><text class="s" x="1008" y="118" text-anchor="middle">finished here</text></g>
+  <g data-node="handoff" class="code"><rect x="914" y="262" width="188" height="86" rx="5"/><text class="t" x="1008" y="292" text-anchor="middle">Handoff package</text><text class="s" x="1008" y="310" text-anchor="middle">clip or depth pass,</text><text class="s" x="1008" y="328" text-anchor="middle">look images, prompt</text></g>
+  <g data-node="review"><rect x="686" y="262" width="188" height="86" rx="5"/><text class="t" x="780" y="292" text-anchor="middle">Independent review</text><text class="s" x="780" y="310" text-anchor="middle">reads the package cold</text><text class="s" x="780" y="328" text-anchor="middle">before anything is paid</text></g>
+  <g data-node="reskin" class="gen"><rect x="458" y="244" width="188" height="122" rx="5"/><text class="t" x="552" y="283" text-anchor="middle">Reskin</text><text class="s" x="552" y="301" text-anchor="middle">auto: ComfyUI, Wan 2.2</text><text class="s" x="552" y="319" text-anchor="middle">auto: fal.ai, Seedance next</text><text class="s" x="552" y="337" text-anchor="middle">by hand: Gemini, Dreamina</text></g>
+  <g data-node="output" class="gen out"><rect x="230" y="262" width="188" height="86" rx="5"/><text class="t" x="324" y="292" text-anchor="middle">Output 2: the reskin</text><text class="s" x="324" y="310" text-anchor="middle">side by side with</text><text class="s" x="324" y="328" text-anchor="middle">its blockout</text></g>
+  <g data-node="log"><rect x="2" y="262" width="188" height="86" rx="5"/><text class="t" x="96" y="301" text-anchor="middle">Trial log</text><text class="s" x="96" y="319" text-anchor="middle">settings, verdict, lesson</text></g>
+  <path class="a" data-from="ref" data-to="lead" d="M190 95H227" marker-end="url(#aw)"/>
+  <path class="a" data-from="lead" data-to="coders" d="M418 95H455" marker-end="url(#aw)"/>
+  <path class="a" data-from="coders" data-to="render" d="M646 95H683" marker-end="url(#aw)"/>
+  <path class="a" data-from="render" data-to="out1" d="M874 95H911" marker-end="url(#aw)"/>
+  <path class="a" data-from="handoff" data-to="review" d="M914 305H877" marker-end="url(#aw)"/>
+  <path class="a" data-from="review" data-to="reskin" d="M686 305H649" marker-end="url(#aw)"/>
+  <path class="a" data-from="reskin" data-to="output" d="M458 305H421" marker-end="url(#aw)"/>
+  <path class="a" data-from="output" data-to="log" d="M230 305H193" marker-end="url(#aw)"/>
+  <path class="a loop" data-from="render" data-to="lead" d="M780 52V22H350V49" marker-end="url(#aw)"/>
+  <text class="l" x="565" y="14" text-anchor="middle">notes for the next pass</text>
+  <path class="a" data-from="render" data-to="handoff" d="M780 138V200H1008V259" marker-end="url(#aw)"/>
+  <text class="l" x="894" y="191" text-anchor="middle">full scenes: I lock the blockout</text>
+  <path class="a loop" data-from="log" data-to="lead" d="M96 262V200H324V141" marker-end="url(#aw)"/>
+  <text class="l" x="210" y="191" text-anchor="middle">what the next pass needs</text>
+  <g class="token" visibility="hidden" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16" rx="4"/><rect class="tint" x="-13" y="-8" width="26" height="16" rx="4"/></g>
 </svg>
-<svg class="diagram diagram-narrow only-narrow" viewBox="0 0 360 794" role="img" aria-labelledby="pn"><title id="pn">Reference video and director’s notes go to the lead agent. The lead briefs coding subagents, who write the blockout in Python. The render and contact sheet go back to the lead as notes for the next pass until I approve. The approved blockout becomes a handoff package, an independent reviewer checks the prompt, a video model reskins it, and the result goes into the trial log, which tells the lead what the next blockout needs.</title><defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
-  <g><rect x="2" y="2" width="250" height="76" rx="5"/><text class="t" x="127" y="36" text-anchor="middle">Reference video</text><text class="s" x="127" y="54" text-anchor="middle">plus my director’s notes</text></g>
-  <g><rect x="2" y="104" width="250" height="76" rx="5"/><text class="t" x="127" y="129" text-anchor="middle">Lead agent</text><text class="s" x="127" y="147" text-anchor="middle">plans the shots, writes briefs,</text><text class="s" x="127" y="165" text-anchor="middle">reviews every pass</text></g>
-  <g class="code"><rect x="2" y="206" width="250" height="76" rx="5"/><text class="t" x="127" y="231" text-anchor="middle">Coding subagents</text><text class="s" x="127" y="249" text-anchor="middle">write the blockout as Python</text><text class="s" x="127" y="267" text-anchor="middle">against a small Blender DSL</text></g>
-  <g class="code"><rect x="2" y="308" width="250" height="76" rx="5"/><text class="t" x="127" y="333" text-anchor="middle">Render and look</text><text class="s" x="127" y="351" text-anchor="middle">clips, animatic and a</text><text class="s" x="127" y="369" text-anchor="middle">contact sheet per pass</text></g>
-  <g class="code"><rect x="2" y="410" width="250" height="76" rx="5"/><text class="t" x="127" y="435" text-anchor="middle">Handoff package</text><text class="s" x="127" y="453" text-anchor="middle">blockout clip or depth pass,</text><text class="s" x="127" y="471" text-anchor="middle">look sheets, prompt</text></g>
-  <g><rect x="2" y="512" width="250" height="76" rx="5"/><text class="t" x="127" y="537" text-anchor="middle">Independent reviewer</text><text class="s" x="127" y="555" text-anchor="middle">reads the prompt before</text><text class="s" x="127" y="573" text-anchor="middle">any credits are spent</text></g>
-  <g class="gen"><rect x="2" y="614" width="250" height="76" rx="5"/><text class="t" x="127" y="639" text-anchor="middle">Video model</text><text class="s" x="127" y="657" text-anchor="middle">Gemini, local Wan 2.2,</text><text class="s" x="127" y="675" text-anchor="middle">Seedance next</text></g>
-  <g><rect x="2" y="716" width="250" height="76" rx="5"/><text class="t" x="127" y="750" text-anchor="middle">Trial log</text><text class="s" x="127" y="768" text-anchor="middle">settings, verdict, takeaway</text></g>
-  <path class="a" d="M127 78V101" marker-end="url(#an)"/>
-  <path class="a" d="M127 180V203" marker-end="url(#an)"/>
-  <path class="a" d="M127 282V305" marker-end="url(#an)"/>
-  <path class="a" d="M127 384V407" marker-end="url(#an)"/>
-  <path class="a" d="M127 486V509" marker-end="url(#an)"/>
-  <path class="a" d="M127 588V611" marker-end="url(#an)"/>
-  <path class="a" d="M127 690V713" marker-end="url(#an)"/>
-  <path class="a loop" d="M252 346H284V156H255" marker-end="url(#an)"/>
-  <text class="l" x="299" y="251" text-anchor="middle" transform="rotate(90 299 251)" dy="-2">next pass</text>
-  <path class="a loop" d="M252 754H328V128H255" marker-end="url(#an)"/>
-  <text class="l" x="343" y="441" text-anchor="middle" transform="rotate(90 343 441)" dy="-2">what the next blockout needs</text>
+<svg class="diagram diagram-narrow only-narrow" viewBox="0 0 360 914" role="img" aria-labelledby="pn"><title id="pn">Reference video and director’s notes go to the lead agent, who breaks them into shots and briefs coding subagents. They write the scene as Python; the render and contact sheet go back to the lead as notes until I approve. For a simple scene that code-rendered video is the first output. For a full scene the locked blockout becomes a handoff package, an independent reviewer checks it, and a video model reskins it: automatically through ComfyUI, through fal.ai next, or by hand in a web tool. The second output, the reskinned clip, is compared with the blockout and logged, and the log tells the lead what the next pass needs.</title><defs><linearGradient id="tokenTintN"><stop stop-color="#5cb8ff"/><stop offset=".5" stop-color="#a48cff"/><stop offset="1" stop-color="#ff78cf"/></linearGradient><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <g data-node="ref"><rect x="2" y="2" width="250" height="76" rx="5"/><text class="t" x="127" y="36" text-anchor="middle">Reference video</text><text class="s" x="127" y="54" text-anchor="middle">plus my director’s notes</text></g>
+  <g data-node="lead"><rect x="2" y="104" width="250" height="76" rx="5"/><text class="t" x="127" y="129" text-anchor="middle">Lead agent</text><text class="s" x="127" y="147" text-anchor="middle">breaks it into shots,</text><text class="s" x="127" y="165" text-anchor="middle">briefs and reviews</text></g>
+  <g data-node="coders" class="code"><rect x="2" y="206" width="250" height="76" rx="5"/><text class="t" x="127" y="231" text-anchor="middle">Coding subagents</text><text class="s" x="127" y="249" text-anchor="middle">write the scene as Python</text><text class="s" x="127" y="267" text-anchor="middle">on a small Blender DSL</text></g>
+  <g data-node="render" class="code out"><rect x="2" y="308" width="250" height="76" rx="5"/><text class="t" x="127" y="333" text-anchor="middle">Render and look</text><text class="s" x="127" y="351" text-anchor="middle">contact sheet on every pass;</text><text class="s" x="127" y="369" text-anchor="middle">output 1: simple scenes end here</text></g>
+  <g data-node="handoff" class="code"><rect x="2" y="410" width="250" height="76" rx="5"/><text class="t" x="127" y="435" text-anchor="middle">Handoff package</text><text class="s" x="127" y="453" text-anchor="middle">full scenes: clip or depth pass,</text><text class="s" x="127" y="471" text-anchor="middle">look images, prompt</text></g>
+  <g data-node="review"><rect x="2" y="512" width="250" height="76" rx="5"/><text class="t" x="127" y="537" text-anchor="middle">Independent review</text><text class="s" x="127" y="555" text-anchor="middle">reads the package cold</text><text class="s" x="127" y="573" text-anchor="middle">before anything is paid</text></g>
+  <g data-node="reskin" class="gen"><rect x="2" y="614" width="250" height="94" rx="5"/><text class="t" x="127" y="639" text-anchor="middle">Reskin</text><text class="s" x="127" y="657" text-anchor="middle">auto: ComfyUI, Wan 2.2</text><text class="s" x="127" y="675" text-anchor="middle">auto: fal.ai, Seedance next</text><text class="s" x="127" y="693" text-anchor="middle">by hand: Gemini, Dreamina</text></g>
+  <g data-node="output" class="gen out"><rect x="2" y="734" width="250" height="76" rx="5"/><text class="t" x="127" y="768" text-anchor="middle">Output 2: the reskin</text><text class="s" x="127" y="786" text-anchor="middle">side by side with its blockout</text></g>
+  <g data-node="log"><rect x="2" y="836" width="250" height="76" rx="5"/><text class="t" x="127" y="870" text-anchor="middle">Trial log</text><text class="s" x="127" y="888" text-anchor="middle">settings, verdict, lesson</text></g>
+  <path class="a" data-from="ref" data-to="lead" d="M127 78V101" marker-end="url(#an)"/>
+  <path class="a" data-from="lead" data-to="coders" d="M127 180V203" marker-end="url(#an)"/>
+  <path class="a" data-from="coders" data-to="render" d="M127 282V305" marker-end="url(#an)"/>
+  <path class="a" data-from="render" data-to="handoff" d="M127 384V407" marker-end="url(#an)"/>
+  <path class="a" data-from="handoff" data-to="review" d="M127 486V509" marker-end="url(#an)"/>
+  <path class="a" data-from="review" data-to="reskin" d="M127 588V611" marker-end="url(#an)"/>
+  <path class="a" data-from="reskin" data-to="output" d="M127 708V731" marker-end="url(#an)"/>
+  <path class="a" data-from="output" data-to="log" d="M127 810V833" marker-end="url(#an)"/>
+  <path class="a loop" data-from="render" data-to="lead" d="M252 346H284V156H255" marker-end="url(#an)"/>
+  <text class="l" x="299" y="251" text-anchor="middle" transform="rotate(90 299 251)" dy="-2">notes</text>
+  <path class="a loop" data-from="log" data-to="lead" d="M252 874H328V128H255" marker-end="url(#an)"/>
+  <text class="l" x="343" y="501" text-anchor="middle" transform="rotate(90 343 501)" dy="-2">what the next pass needs</text>
+  <g class="token" visibility="hidden" aria-hidden="true"><rect x="-13" y="-8" width="26" height="16" rx="4"/><rect class="tint" x="-13" y="-8" width="26" height="16" rx="4"/></g>
 </svg>
 <p class="legend"><span class="code">Code: free to redo</span><span class="gen">Generative model: costs credits or GPU time</span><span>Planning, review, record</span></p>
       </div>
@@ -125,51 +183,40 @@
     <section class="section" id="findings">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">What I found so far</h2>
-          <p class="section-desc">The first worked example is a fan retelling of a sword-and-sorcery boss duel, about a minute long, in a stylised sci-fi look. The two models I have tried fail in opposite ways.</p>
+          <h2 class="section-title">What the runs taught me</h2>
+          <p class="section-desc">I put the same opening through two very different models. Each one solved a different half of the problem, which tells me what to combine next.</p>
         </div>
-<div class="table-wrapper" tabindex="0" role="region" aria-label="Findings per model">
-<table>
-  <thead><tr><td></td><th scope="col">Gemini video</th><th scope="col">Wan 2.2 Fun Control 14B, local</th><th scope="col">Seedance</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Follows the look sheets</th><td><span class="yes">Yes.</span> Designs stay close to the sheets.</td><td><span class="no">Partly.</span> Takes one reference image, and that image’s background takes over the shot.</td><td rowspan="4">Not run yet. This is the next test.</td></tr>
-    <tr><th scope="row">Follows the blockout camera</th><td><span class="no">No.</span> Treats the blockout as loose inspiration.</td><td><span class="yes">Yes,</span> almost exactly, through a depth pass.</td></tr>
-    <tr><th scope="row">What it does with blockout shapes</th><td>Ignores them.</td><td>Copies them literally. Boxes come out as boxes.</td></tr>
-    <tr><th scope="row">My verdict</th><td>“generated slop”</td><td>“this is literal trash, what am I even seeing”</td></tr>
-  </tbody>
-</table>
-</div>
-        <div class="section-header" style="margin: 48px 0 20px">
-          <h3>Blockout detail matters</h3>
-          <p class="section-desc">My first blockout used box figures. Wan rendered them faithfully: slab legs, a ball for a head. Mannequins gave better takes from the same model, though still not good ones.</p>
+<figure class="media wipe" data-panes="Blockout|Gemini|Wan 2.2, local">
+  <video controls muted loop playsinline preload="none" data-inview width="2496" height="468"
+         poster="assets/video/compare_mannequin.jpg" src="assets/video/compare_mannequin.mp4" aria-label="Mannequin blockout, Gemini result and Wan 2.2 result playing together"></video>
+  <figcaption><strong>Same blockout, two models.</strong> Gemini shows what the look sheets can do: costumes, light and cavern. Wan shows what the depth pass can do: my camera, followed almost exactly. Gemini was given the first eight seconds, so its last two are its own.</figcaption>
+</figure>
+
+        <div class="findings">
+          <div><h3>Reference images control the look</h3><p>Gemini kept both character designs close to their sheets. It treated the blockout as loose guidance, so its camera drifts from mine.</p></div>
+          <div><h3>A depth pass locks the camera</h3><p>Wan never sees the grey render, only a depth clip made from the same Blender scene. That was enough to reproduce the camera path and the poses almost exactly.</p></div>
+          <div><h3>Blockout detail sets the ceiling</h3><p>With depth control the model copies geometry literally. Box figures came out as boxes and mannequins came out better, so extra modelling in code pays off directly in the final clip.</p></div>
+          <div><h3>Next: both halves in one run</h3><p>Seedance takes a reference video and reference images together. The test is whether one clip can hold the camera and the costumes at the same time.</p></div>
         </div>
-<figure class="media only-wide">
-  <video controls muted loop playsinline preload="none" width="1920" height="360"
-         poster="assets/video/compare_oldstyle.jpg" src="assets/video/compare_oldstyle.mp4" aria-label="Box-figure blockout, Gemini result and Wan 2.2 result playing together"></video>
-  <figcaption><strong>The older box blockout through the same two models.</strong> Gemini’s output looks much the same as before, because it was not following the blockout either time.</figcaption>
-</figure>
-<figure class="media only-narrow">
-  <video controls muted loop playsinline preload="none" width="640" height="1080"
-         poster="assets/video/compare_oldstyle_tall.jpg" src="assets/video/compare_oldstyle_tall.mp4" aria-label="Box-figure blockout, Gemini result and Wan 2.2 result playing together"></video>
-  <figcaption><strong>The older box blockout through the same two models.</strong> Gemini’s output looks much the same as before, because it was not following the blockout either time.</figcaption>
-</figure>
+        <p class="after"><a href="trials.html">All the trials</a>, with clips, settings and lessons.</p>
       </div>
     </section>
 
     <section class="section section-alt" id="agents">
-      <div class="container">
+      <div class="container split">
         <div class="section-header">
-          <h2 class="section-title">Who does what</h2>
-          <p class="section-desc">Video is the example here. What I am working on is the harness: which agent gets which job, what it is allowed to assume, and what it has to show before the next step starts.</p>
+          <h2 class="section-title">The engineering is in the agent harness</h2>
+          <p class="section-desc">Each agent has one job, limited tools, and something it has to show before the next step starts.</p>
+          <p class="after"><a href="harness.html">The harness in detail</a>: roles, skills, the DSL, the reskin step and the review loop.</p>
         </div>
         <div class="rows">
-          <div class="row"><h3>Lead agent</h3><p>Turns my notes into a shot plan, writes a brief for each subagent and reviews what comes back. It does not write the Blender code itself.</p></div>
-          <div class="row"><h3>Coding subagents</h3><p>Claude Opus agents that write the shots in Python against a small Blender DSL, render them, and look at the frames before reporting.</p></div>
-          <div class="row"><h3>Model operator</h3><p>Runs the local models in ComfyUI on my own GPU: depth passes, Wan takes, seeds and step counts, all recorded so a take can be repeated.</p></div>
-          <div class="row"><h3>Independent reviewer</h3><p>Reads the prompt and the images cold, without the lead’s reasoning, and checks them against the provider’s documentation before I spend credits on a hosted model.</p></div>
-          <div class="row"><h3>Me</h3><p>Director. I write the brief, approve or reject each pass, and give the verdicts in the trial log.</p></div>
+          <div class="row"><h3>Separate roles</h3><p>A lead plans, writes briefs and reviews. Subagents write the Blender code and run the models. I direct, approve and give the verdicts.</p></div>
+          <div class="row"><h3>Skills with checks</h3><p>Six written procedures cover the cycle from reference breakdown to trial log. Each ends in a check, such as opening the contact sheet and saying what still looks wrong.</p></div>
+          <div class="row"><h3>An enforced lock</h3><p>Once I approve a blockout, a hook on every tool call stops the Studio’s chat agent from changing the shots. Clips of one shot stay comparable because the plan underneath cannot move.</p></div>
+          <div class="row"><h3>Independent prompt review</h3><p>A reviewer with no edit or shell tools reads the package cold and checks it against the provider’s documentation before any credits are spent.</p></div>
+          <div class="row"><h3>A log that feeds the next pass</h3><p>An entry holds the inputs, settings, verdict and one lesson. Agents read it before they propose another run.</p></div>
+          <div class="row"><h3>Cost discipline</h3><p>Everything that can be settled in free renders is settled there. Model tests use short slices, and nothing paid starts without my yes.</p></div>
         </div>
-        <p style="margin-top: 24px"><a href="harness.html">The harness in detail</a>: skills, the DSL, the review loop and how I keep the bill down.</p>
       </div>
     </section>
 
@@ -177,11 +224,12 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">The Studio</h2>
-          <p class="section-desc">A local workspace over the same harness: references on one side, the agent on the other, and in the middle a blockout you lock before you start making clips. <a href="studio.html">What it does and how to launch it</a>.</p>
+          <p class="section-desc">The same harness as a web workspace: references, the blockout and its lock, clips beside their blockout, and an agent to talk to. You can explore it in the browser with a saved example. It becomes fully operational when it connects to a backend on your machine.</p>
+          <div class="actions"><a class="btn btn-primary" href="studio/">Open the Studio</a><a class="btn" href="studio.html">Read the guide</a></div>
         </div>
-<figure class="media slot">
+<div class="studio-shot"><figure class="media slot">
   <!-- Screenshot slot: drop docs/assets/studio-desktop.png in and it shows; until then the sketch below does. -->
-  <img src="assets/studio-desktop.png" alt="The Studio on a desktop screen: references, work area and agent chat side by side" width="1440" height="900" onerror="this.parentElement.classList.add('missing')">
+  <img src="assets/studio-desktop.png" alt="The Studio on a desktop screen: references, work area and agent chat side by side" width="1440" height="900" loading="lazy" onerror="this.parentElement.classList.add('missing')">
   <svg class="sketch" viewBox="0 0 1200 675" role="img" aria-label="Layout sketch of the Studio: references on the left, the blockout and scenes work area in the centre, the agent chat on the right">
     <rect x="24" y="24" width="1152" height="52" rx="6"/><text class="t" x="44" y="56">Project</text><text x="1156" y="56" text-anchor="end">video provider</text>
     <rect x="24" y="92" width="250" height="559" rx="6"/><text class="t" x="44" y="126">References</text>
@@ -195,8 +243,8 @@
     <rect x="886" y="92" width="290" height="559" rx="6"/><text class="t" x="906" y="126">Agent</text>
     <rect x="906" y="146" width="250" height="60" rx="4"/><rect x="906" y="222" width="250" height="150" rx="4"/><text x="1031" y="302" text-anchor="middle">result with its clip</text><rect x="906" y="571" width="250" height="60" rx="4"/><text x="922" y="607">message</text>
   </svg>
-  <figcaption>The Studio runs on your machine and opens at <code>http://localhost:8000</code>. Screenshot taken against the mock backend; the chat exchange in it is scripted.</figcaption>
-</figure>
+  <figcaption>The Studio with a locked blockout next to a generated clip. Screenshot taken against the mock backend; the chat exchange in it is scripted.</figcaption>
+</figure></div>
       </div>
     </section>
 
@@ -209,8 +257,8 @@
             <p>Blender and ffmpeg come in the image. It renders on the CPU, so it is slower than a local GPU.</p>
 <div class="code-block">
   <div class="code-header"><span>terminal</span><button type="button" class="copy-btn">Copy</button></div>
-  <pre tabindex="0"><code>git clone https://github.com/xoTEMPESTox/REPO_NAME.git
-cd REPO_NAME
+  <pre tabindex="0"><code>git clone https://github.com/xoTEMPESTox/director-harness.git
+cd director-harness
 docker compose up --build</code></pre>
 </div>
             <p>Then open <a href="http://localhost:8000">http://localhost:8000</a> for the Studio.</p>
@@ -231,11 +279,11 @@ docker compose up --build</code></pre>
     <section class="section" id="credits">
       <div class="container">
         <div class="section-header"><h2 class="section-title">Built with</h2></div>
-        <div class="rows">
-          <div class="row"><h3><a href="https://www.blender.org/">Blender</a></h3><p>Runs headless and renders the blockout, with EEVEE locally and Cycles on the CPU in Docker.</p></div>
-          <div class="row"><h3><a href="https://github.com/gokayfem/video-to-blender">video-to-blender</a></h3><p>Node-group library (MIT) that grows the flowers and leaves in the duel’s set.</p></div>
-          <div class="row"><h3><a href="https://www.mixamo.com/">Mixamo</a></h3><p>The mannequin and its motion clips, spliced and re-timed by the DSL.</p></div>
-          <div class="row"><h3><a href="https://github.com/comfyanonymous/ComfyUI">ComfyUI</a> and <a href="https://github.com/Wan-Video/Wan2.2">Wan 2.2</a></h3><p>The local video path.</p></div>
+        <div class="built">
+          <div><h3><a href="https://www.blender.org/">Blender</a></h3><p>Runs headless and renders every scene and depth pass, with EEVEE locally and Cycles on the CPU in Docker.</p></div>
+          <div><h3><a href="https://github.com/gokayfem/video-to-blender">video-to-blender</a></h3><p>Node-group library (MIT) that grows the flowers and leaves in the duel’s set.</p></div>
+          <div><h3><a href="https://www.mixamo.com/">Mixamo</a></h3><p>The mannequin and its motion clips, spliced and re-timed by the DSL.</p></div>
+          <div><h3><a href="https://github.com/comfyanonymous/ComfyUI">ComfyUI</a> and <a href="https://github.com/Wan-Video/Wan2.2">Wan 2.2</a></h3><p>The local reskin: open video model, driven by the harness over ComfyUI’s API.</p></div>
         </div>
       </div>
     </section>
@@ -261,12 +309,13 @@ docker compose up --build</code></pre>
         <div>
           <h2>Elsewhere</h2>
           <ul>
-            <li><a href="https://github.com/xoTEMPESTox/REPO_NAME">Source on GitHub</a></li>
+            <li><a href="https://github.com/xoTEMPESTox/director-harness">Source on GitHub</a></li>
             <li><a href="https://pokedreamer.priyanshusah.com/">PokéDreamer</a></li>
             <li><a href="https://production-ai.priyanshusah.com/">Production AI Engineering</a></li>
           </ul>
         </div>
       </div>
+      <p class="footer-mark" aria-hidden="true">director-harness</p>
       <p class="footer-bottom">By <a href="https://github.com/xoTEMPESTox">@xoTEMPESTox</a></p>
     </div>
   </footer>

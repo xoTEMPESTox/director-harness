@@ -23,6 +23,7 @@ import {
   queries,
   useApi,
   useHealth,
+  useNeedsBackend,
   useProjectCache,
   useProjectId,
   useProjectState,
@@ -54,6 +55,7 @@ export function AgentRuntime({ children }: { children: ReactNode }) {
   const agentReady = useHealth().data?.agent ?? false
   const history = useQuery(queries.chat(api, projectId))
   const attachments = useUploadAdapter()
+  const needsBackend = useNeedsBackend()
 
   const shotIds = useMemo(() => state?.shots.map((s) => s.id) ?? [], [state])
   /** Messages of this session; history stays in the query cache and comes first. */
@@ -122,9 +124,11 @@ export function AgentRuntime({ children }: { children: ReactNode }) {
     isRunning,
     isLoading: history.isPending,
     isDisabled: !agentReady,
-    onNew: async (message) => {
+    onNew: async (message): Promise<void> => {
       const { text, images } = readComposed(message)
-      if (text) await send(text, images)
+      // Sending emptied the box; put the message back so closing the dialog loses nothing.
+      if (needsBackend()) runtime.thread.composer.setText(text)
+      else if (text) await send(text, images)
     },
     onCancel: async () => abort.current?.abort(),
     suggestions: state ? suggestionsFor(state) : [],

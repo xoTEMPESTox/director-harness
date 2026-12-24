@@ -29,6 +29,7 @@ def parser():
     p.add_argument('--jobs', type=int, default=4)
     p.add_argument('--width', type=int, default=960)
     p.add_argument('--height', type=int, default=540)
+    p.add_argument('--out', help='folder for the render instead of out/<project>, for a second copy at another size')
     per_shot('sheet', required=False)
     per_shot('depth', required=True)
     per_shot('handoff', required=True).add_argument('--model', choices=list(handoff.MODELS), required=True)
@@ -45,7 +46,7 @@ def parser():
 
 def main(a):
     if a.step == 'animatic':
-        pipeline.animatic(a.project, a.shots, (a.width, a.height), a.jobs)
+        pipeline.animatic(a.project, a.shots, (a.width, a.height), a.jobs, out=a.out)
     elif a.step == 'sheet':
         pipeline.sheet(a.project, a.shots)
     elif a.step == 'depth':

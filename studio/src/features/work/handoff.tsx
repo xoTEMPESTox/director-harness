@@ -3,16 +3,19 @@ import { DownloadIcon, FileArchiveIcon, FileIcon, FilmIcon, ImageIcon } from "lu
 
 import { Button } from "@/components/ui/button"
 import type { Handoff } from "@/lib/api"
-import { useApi, useProjectId } from "@/lib/backend"
+import { useApi, useBackend, useProjectId } from "@/lib/backend"
 
-/** Building writes files on the backend, so it only runs when asked (`refetch`). Shared by both columns. */
+/**
+ * Building writes files on the backend, so it only runs when asked (`refetch`). The example's are already built.
+ * Shared by both columns.
+ */
 export function useHandoff(shots: string[], model: string) {
-  const api = useApi()
+  const { api, example } = useBackend()
   const projectId = useProjectId()
   return useQuery({
     queryKey: [api.base, "project", projectId, "handoff", model, ...shots],
     queryFn: () => api.handoff(projectId, shots, model),
-    enabled: false,
+    enabled: example !== null,
     staleTime: Infinity,
     retry: false,
   })
@@ -29,11 +32,14 @@ const iconFor = (name: string) =>
 export function FileChips({ handoff }: { handoff: Handoff }) {
   const { media } = useApi()
   return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Files to attach, in order">
+    <ul
+      className="flex flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto"
+      aria-label="Files to attach, in order"
+    >
       {handoff.files.map((file) => {
         const Icon = iconFor(file.name)
         return (
-          <li key={file.name} className="min-w-0">
+          <li key={file.name} className="min-w-0 max-sm:shrink-0">
             <Button asChild variant="secondary" size="xs" className="max-w-full">
               <a href={media(file.url)} download={file.name} target="_blank" rel="noreferrer">
                 <Icon />

@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test"
 
 const MOCK = "http://localhost:8797"
 
-/** Runs the built app's dev server against a fresh mock backend. One worker: the mock keeps state. */
+/** Runs the app's dev server against a fresh mock backend, and the site build from docs/. One worker: the mock keeps state. */
 export default defineConfig({
   testDir: "tests/e2e",
   workers: 1,
@@ -18,6 +18,10 @@ export default defineConfig({
       command: "npx vite --port 5197 --strictPort",
       env: { VITE_BACKEND_URL: MOCK },
       url: "http://localhost:5197",
+    },
+    {
+      command: "npm run build:site && npx vite preview --outDir ../docs --port 5198 --strictPort",
+      url: "http://localhost:5198/studio/",
     },
   ],
 })

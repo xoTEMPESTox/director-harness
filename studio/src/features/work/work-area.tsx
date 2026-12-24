@@ -24,6 +24,7 @@ import type { ProjectState } from "@/lib/api"
 import {
   useAction,
   useApi,
+  useNeedsBackend,
   useProjectCache,
   useProjectId,
   useProjectState,
@@ -117,6 +118,7 @@ function LockButton({ project }: { project: ProjectState }) {
   const projectId = useProjectId()
   const cache = useProjectCache()
   const { setStage } = useWorkspace()
+  const needsBackend = useNeedsBackend()
   const [asking, setAsking] = useState(false)
   const lock = useAction("Couldn't change the lock", {
     mutationFn: (locked: boolean) => api.setLocked(projectId, locked),
@@ -142,7 +144,11 @@ function LockButton({ project }: { project: ProjectState }) {
     )
   return (
     <>
-      <Button variant="outline" onClick={() => setAsking(true)} disabled={lock.isPending}>
+      <Button
+        variant="outline"
+        onClick={() => needsBackend() || setAsking(true)}
+        disabled={lock.isPending}
+      >
         <LockIcon />
         Locked
       </Button>

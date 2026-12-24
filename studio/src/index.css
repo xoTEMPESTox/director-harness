@@ -1,14 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tw-shimmer";
+@import "./site-tokens.css";
+@import "./site.css";
+
+@font-face {
+  font-family: "Archivo 112";
+  src: url("./fonts/archivo-112.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: "Geist Variable", sans-serif;
+  --font-heading: var(--site-font-display);
+  --font-sans: "Inter Variable", var(--site-font-sans);
+  --font-mono: "JetBrains Mono Variable", var(--site-font-mono);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -30,7 +41,7 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-xl: var(--site-radius-lg);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
@@ -52,63 +63,41 @@
   }
 }
 
-/* The palette is the blockout's own, shared with the docs site: grey clay, blue for work done in code
-   (the blockout, free to redo), pink for work done by a video model (generated clips). */
+/* The palette and the typefaces are the docs site's: its tokens (--site-*, light and dark) feed the shadcn variables.
+   Blue is work done in code (the blockout, free to redo), pink is work done by a video model (generated clips). */
 :root {
   color-scheme: light;
-  --background: #f1f1f3;
-  --foreground: #1c1d21;
-  --card: #ffffff;
-  --card-foreground: #1c1d21;
-  --popover: #ffffff;
-  --popover-foreground: #1c1d21;
-  --primary: #1c1d21;
-  --primary-foreground: #f7f7f8;
-  --secondary: #e6e6e9;
-  --secondary-foreground: #1c1d21;
-  --muted: #e6e6e9;
-  --muted-foreground: #5b5d66;
-  --accent: #e3e4e8;
-  --accent-foreground: #1c1d21;
+  --background: var(--site-bg);
+  --foreground: var(--site-text);
+  --card: var(--site-surface);
+  --card-foreground: var(--site-text);
+  --popover: var(--site-surface);
+  --popover-foreground: var(--site-text);
+  --primary: var(--site-text);
+  --primary-foreground: var(--site-bg);
+  /* Fills that lie on a surface: the site's --sunken is too close to its dark background to show there. */
+  --secondary: color-mix(in srgb, var(--site-text) 9%, var(--site-surface));
+  --secondary-foreground: var(--site-text);
+  --muted: var(--secondary);
+  --muted-foreground: var(--site-text-3);
+  --accent: var(--secondary);
+  --accent-foreground: var(--site-text);
   --destructive: #b3261e;
-  --border: #d8d9de;
-  --input: #cdced4;
-  --ring: #0b62bd;
-  --radius: 0.625rem;
-  --blockout: #0b62bd;
-  --blockout-soft: #e0edfb;
-  --generated: #b3126f;
-  --generated-soft: #fbe3f1;
-  --good: #1b7340;
-  --good-soft: #dff2e6;
+  --border: var(--site-line);
+  --input: color-mix(in srgb, var(--site-line-strong) 45%, var(--site-line));
+  --ring: var(--site-blue);
+  --radius: var(--site-radius);
+  --blockout: var(--site-blue);
+  --blockout-soft: var(--site-blue-soft);
+  --generated: var(--site-pink);
+  --generated-soft: var(--site-pink-soft);
+  --good: var(--site-ok);
+  --good-soft: color-mix(in srgb, var(--site-ok) 15%, var(--site-surface));
 }
 
 .dark {
   color-scheme: dark;
-  --background: #1a1b1d;
-  --foreground: #eeeef0;
-  --card: #232427;
-  --card-foreground: #eeeef0;
-  --popover: #2a2b2f;
-  --popover-foreground: #eeeef0;
-  --primary: #eeeef0;
-  --primary-foreground: #1a1b1d;
-  --secondary: #303236;
-  --secondary-foreground: #eeeef0;
-  --muted: #2e2f34;
-  --muted-foreground: #a3a5ae;
-  --accent: #34363b;
-  --accent-foreground: #eeeef0;
   --destructive: #ff8a80;
-  --border: #37393e;
-  --input: #45474e;
-  --ring: #6dbdff;
-  --blockout: #6dbdff;
-  --blockout-soft: #1b3046;
-  --generated: #ff85d1;
-  --generated-soft: #43203a;
-  --good: #6fd39a;
-  --good-soft: #1d3a2a;
 }
 
 @theme inline {
@@ -120,6 +109,11 @@
   --color-good-soft: var(--good-soft);
 }
 
+/* The toast library brings its own typeface. */
+[data-sonner-toaster] {
+  font-family: inherit !important;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -129,6 +123,8 @@
   }
   html {
     @apply font-sans;
+    /* The mono face's ligatures would draw the -- of a command as one stroke. */
+    font-variant-ligatures: none;
   }
 }
 

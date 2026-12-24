@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import { queries, useAction, useApi, useAssets, useProjectId } from "@/lib/backend"
+import { queries, useAction, useApi, useAssets, useNeedsBackend, useProjectId } from "@/lib/backend"
 import { ASSET_KINDS, itemsOf, type Accept, type AssetKind } from "@/lib/kinds"
 import { mentionText } from "@/lib/mentions"
 import { cn, slugify } from "@/lib/utils"
@@ -58,15 +58,20 @@ export function UploadProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(false)
   const settle = useRef<((mention: string | null) => void) | null>(null)
   const count = useRef(0)
+  const needsBackend = useNeedsBackend()
 
-  const open = useCallback<OpenUpload>((next) => {
-    settle.current?.(null)
-    setRequest({ ...next, key: ++count.current })
-    setVisible(true)
-    return new Promise((resolve) => {
-      settle.current = resolve
-    })
-  }, [])
+  const open = useCallback<OpenUpload>(
+    (next) => {
+      if (needsBackend()) return Promise.resolve(null)
+      settle.current?.(null)
+      setRequest({ ...next, key: ++count.current })
+      setVisible(true)
+      return new Promise((resolve) => {
+        settle.current = resolve
+      })
+    },
+    [needsBackend]
+  )
   const close = (mention: string | null) => {
     settle.current?.(mention)
     settle.current = null

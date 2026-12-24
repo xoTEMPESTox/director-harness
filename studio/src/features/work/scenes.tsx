@@ -14,7 +14,7 @@ import { Compare } from "@/features/work/compare"
 import { JobProgress, useJob } from "@/features/work/job"
 import { PromptBar } from "@/features/work/prompt-bar"
 import type { Clip, ProjectState, Shot } from "@/lib/api"
-import { useApi, useWorkspace } from "@/lib/backend"
+import { useApi, useBackend, useNeedsBackend, useWorkspace } from "@/lib/backend"
 import { currentPick, sortedClips } from "@/lib/shots"
 import { cn } from "@/lib/utils"
 
@@ -83,7 +83,10 @@ function ShotStrip({
 
 function ShotWork({ shot }: { shot: Shot }) {
   const { media } = useApi()
-  const [chosen, setChosen] = useState<string | null>(null)
+  const { example } = useBackend()
+  const needsBackend = useNeedsBackend()
+  // The example lists the clip worth opening with first; a real project opens on its pick or newest clip.
+  const [chosen, setChosen] = useState(example ? (shot.clips[0]?.id ?? null) : null)
   const [adding, setAdding] = useState(false)
   const generateJob = useJob(`generate/${shot.id}`, (job) => {
     if (job.outputs?.clip) setChosen(job.outputs.clip.id)
@@ -102,7 +105,11 @@ function ShotWork({ shot }: { shot: Shot }) {
               {shot.id} {shot.title}
             </SectionTitle>
             <span className="text-sm text-muted-foreground tabular-nums">{shot.seconds} s</span>
-            <Button variant="outline" className="ms-auto" onClick={() => setAdding(true)}>
+            <Button
+              variant="outline"
+              className="ms-auto"
+              onClick={() => needsBackend() || setAdding(true)}
+            >
               <UploadIcon />
               Add result
             </Button>
@@ -194,6 +201,7 @@ function ClipRow({
   onShow: () => void
 }) {
   const { media } = useApi()
+  const { example } = useBackend()
   const update = useUpdateClip(shot.id, clip)
   const created = new Date(clip.created)
   const saveNote = (note: string) => {
@@ -232,6 +240,7 @@ function ClipRow({
         <Input
           key={clip.note}
           defaultValue={clip.note}
+          readOnly={example !== null}
           placeholder="What worked, what didn't"
           aria-label={`Note on ${clip.model}`}
           onBlur={(e) => saveNote(e.currentTarget.value)}
