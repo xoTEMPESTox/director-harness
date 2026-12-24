@@ -62,6 +62,10 @@ What was tried for each stage, with the verdict. Outputs are in `out/` and `asse
 | `oldstyle_draft_depth1.0_seed2001` | 864x480, 20 | all steps | 472 s | 22.3 GB |
 | `oldstyle_draft_depth_end0.4_seed2001` | 864x480, 20 | first 40 % | 451 s | not recorded |
 | `mannequin_768p_30step_depth1.0_seed2001` (prompt `mannequin_v2`) | 1344x768, 30 | all steps | 2987 s | 22.1 GB |
+| `mannequin_v3_draft_depth1.0_seed2001` (prompt `mannequin_v3`) | 864x480, 20 | all steps | 462 s | 21.3 GB |
+| `mannequin_v4_draft_depth1.0_seed2001` (prompt `mannequin_v4`) | 864x480, 20 | all steps | 446 s | 22.2 GB |
+| `mannequin_v4_768p_30step_depth1.0_seed2001` (prompt `mannequin_v4`) | 1344x768, 30 | all steps | 2720 s | 22.1 GB |
+| `oldstyle_768p_30step_depth1.0_seed2001` (prompt `oldstyle_v2`) | 1344x768, 30 | all steps | 2950 s | 21.9 GB |
 
 - User verdict: pending
 - Seen in the frames (stills one second apart, motion not judged):
@@ -69,6 +73,38 @@ What was tried for each stage, with the verdict. Outputs are in `out/` and `asse
   - Box drafts: the boxes became full characters. Faults: the boss is already in frame during the leap; the arena image, including its Gemini star mark, is copied as the background of the two-shot (star seen with depth on all steps); the cut to the last shot comes about 1 s late.
   - Mannequin 768p: failed in the first shot. Two witches walk in, one from the front image and one from the back image, and the one on the blockout's mark faces away. Star mark visible in the reveal; hat drifts from tan to white. The boss shot is the best so far.
 - Takeaway: with front and back views of one character attached, the prompt has to say she is alone and which side the camera sees; crop marks off every reference image.
+- Correction, same day: in the blockout's gate walk (s01) she has her back to the camera and walks away into the fog gate (checked in `shots.py` and `s01.blend`). So in the failed mannequin 768p take the witch facing away was the right one, and the front-facing one was the intruder. The Wan s01 prompt of 23 Dec ("walks toward the camera") and the remark in the first Gemini entry that the blockout has her walking toward the camera have the same mistake.
+- Later takes (stills one second apart, motion not judged):
+  - `mannequin_v3` draft: one witch, but the prompt asked for her front, so she faces the wrong way.
+  - `mannequin_v4` draft: prompt describes her from behind, hero front image dropped (hero back, boss front and arena cropped clear of the star mark remain). One witch from behind into the gate, reveal and crouched boss all staged as in the blockout. Fault: warm tint on the hat after the cut.
+  - Box 768p: all five shots present with cuts on time, real characters, no star mark, nothing box-like. Fault: in the wide side view hero and boss swap marks, and the boss is in the air beside the hero during the leap.
+  - Mannequin v4 768p: the take to compare with the box 768p one (same size, steps, seed and control). One witch from behind into the gate, the hat passing the camera, the reveal and the boss shot match the blockout's framing and cuts. Mantle, staff, helmet and cape are real shapes. Faults: at the start of the reveal her hat, hair and fur are orange-tan and drift to white over about 2 s; the cavern shows through the fog before the cut, where the blockout has plain fog; the boss stands a little more upright than the mannequin.
+- Side by side with the blockout and the Wan Fun Control take: `out/malenia/trials/compare/{mannequin,oldstyle}_blockout_wanfun_h3.mp4`.
+
+### Wan 2.2 VACE-Fun A14B, depth plus several reference images (local ComfyUI), 24 Dec 2026 - follows camera, bodies keep the blockout's shapes
+
+- Models and precision: `wan2.2_fun_vace_{high,low}_noise_14B_fp8_scaled`, `umt5_xxl_fp8_e4m3fn_scaled`, `wan_2.1_vae`. fp8 because it runs on the 24 GB card; no full-precision run was made to compare.
+- Settings: 832x480, 16 fps, 50 steps, CFG 5, shift 12 (the model card script's values), euler/simple, switch from high to low noise at sigma 0.875, no LoRA.
+- Inputs: one depth clip per shot, and two or three reference images (hero back, boss front, arena, as the shot needs). ComfyUI's stock node takes one image, so a small local node stacks them: `ComfyUI/custom_nodes/vace_multi_ref.py`. Runner and jobs: `run_vace.py`, `make_vace_jobs.py`, `vace_jobs_main_*.json` in `ComfyUI/user/api_workflows/`. Prompts are those of the Fun Control takes, except s01, rewritten to show her from behind.
+- Not a single 10 s pass: each shot is its own run, joined at the blockout's cuts.
+
+| Take (`out/malenia/trials/wan22_vace_fun/`) | Steps | Frames | Run time | Peak VRAM (whole card) |
+|---|---|---|---|---|
+| `s02_480p_20step_seed1003` (test) | 20 | 65 | 508 s | 20.0 GB |
+| `s01_480p_50step_seed1002` | 50 | 65 | 1150 s | 18.1 GB |
+| `s02_480p_50step_seed1003` | 50 | 65 | 1246 s | 18.0 GB |
+| `s03_480p_50step_seed1001` | 50 | 33 | 501 s | 21.9 GB |
+| `s04_480p_50step_seed1004` (old box) | 50 | 33 | 570 s | 21.3 GB |
+| `s05_480p_50step_seed1005` (old box) | 50 | 49 | 869 s | 20.3 GB |
+| `s06_480p_50step_seed1006` (old box) | 50 | 33 | 576 s | 20.1 GB |
+
+- Old box blockout: skipped at the user's request, so there is no 10 s VACE clip of it. s04-s06 had already finished when the request arrived; s07 was stopped partway and s08 was never queued.
+- Joined mannequin clip: `mannequin_480p_50step_joined.mp4`. Four-way comparison: `out/malenia/trials/compare/mannequin_blockout_wanfun_vace_h3.mp4`.
+- User verdict: pending
+- Seen in the frames (stills half a second apart, motion not judged):
+  - Mannequin: framing, poses and cuts match the blockout, the boss's crouch more closely than in the H3 take. The arena image is used and the boss reads well. Faults: the hero keeps the mannequin's thin waist and bare neck, with short dark hair instead of long; the fur sits at her waist in s01 and on her shoulders in s02; the hat brim is blue in s01 and white in s02; gold fog lies on the floor instead of filling the gate; the katana glows like a light tube in s02.
+  - Old box shots: s05 still has a ball head and grey slabs behind the fighters, and an invented purple plant; s06 is the best of the three; s04 has a black block across the leg.
+- Takeaway: several reference images give a better set and boss than one did, but depth on all steps still carries the blockout's body shapes through.
 
 ## Display upscale of the site's clips, 24 Dec 2026
 
